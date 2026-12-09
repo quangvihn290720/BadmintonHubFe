@@ -43,10 +43,18 @@ export class StaffComponent {
   readonly selectedStaff = signal<StaffMember | null>(null);
   readonly showDetailsModal = signal<boolean>(false);
 
+  /** Khớp chính sách mật khẩu của backend: 8–72 ký tự, có chữ cái và chữ số. */
+  static readonly PASSWORD_VALIDATORS = [
+    Validators.required,
+    Validators.minLength(8),
+    Validators.maxLength(72),
+    Validators.pattern(/^(?=.*\p{L})(?=.*\d).+$/u)
+  ];
+
   readonly staffForm = this.fb.group({
     name: ['', [Validators.required]],
     username: ['', [Validators.required]],
-    password: ['', [Validators.required]],
+    password: ['', StaffComponent.PASSWORD_VALIDATORS],
     role: ['staff', [Validators.required]]
   });
 
@@ -103,6 +111,9 @@ export class StaffComponent {
     this.submitted.set(false);
     this.staffForm.reset();
     this.staffForm.controls.username.enable();
+    this.staffForm.controls.password.enable();
+    this.staffForm.controls.password.setValidators(StaffComponent.PASSWORD_VALIDATORS);
+    this.staffForm.controls.password.updateValueAndValidity();
     this.showModal.set(true);
   }
 
@@ -113,10 +124,14 @@ export class StaffComponent {
     this.staffForm.setValue({
       name: staff.name,
       username: staff.username,
-      password: staff.password ?? '',
+      password: '',
       role: staff.role
     });
     this.staffForm.controls.username.disable();
+    // Chỉnh sửa chỉ đổi vai trò; mật khẩu không hiển thị và không gửi lại
+    this.staffForm.controls.password.clearValidators();
+    this.staffForm.controls.password.disable();
+    this.staffForm.controls.password.updateValueAndValidity();
     this.showModal.set(true);
   }
 
@@ -154,7 +169,6 @@ export class StaffComponent {
       this.authService.updateStaff({
         id: this.selectedStaffId()!,
         name: data.name,
-        password: data.password,
         role: data.role as 'staff' | 'admin'
       });
     } else {

@@ -1,5 +1,7 @@
 const AUTH = {
   LOGIN: '/auth/login',
+  REFRESH: '/auth/refresh',
+  LOGOUT: '/auth/logout',
 } as const;
 
 const LOAI_SANS = {
