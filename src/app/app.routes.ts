@@ -5,6 +5,8 @@ import { customerGuard } from './core/guards/customer.guard';
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 
 export const routes: Routes = [
+  // Trang mặc định là cổng khách hàng; nhân viên đăng nhập tại /login.
+  { path: '', pathMatch: 'full', redirectTo: 'khach' },
   {
     path: 'login',
     loadComponent: () => import('./features/auth/login.component').then(m => m.LoginComponent)
@@ -41,8 +43,7 @@ export const routes: Routes = [
       { path: 'audit', loadComponent: () => import('./features/audit/audit.component').then(m => m.AuditComponent), canActivate: [adminGuard] },
       { path: 'reports', loadComponent: () => import('./features/reports/reports.component').then(m => m.ReportsComponent), canActivate: [adminGuard] },
       { path: 'staff', loadComponent: () => import('./features/staff/staff.component').then(m => m.StaffComponent), canActivate: [adminGuard] },
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
-  { path: '**', redirectTo: 'login' }
+  { path: '**', redirectTo: 'khach' }
 ];
