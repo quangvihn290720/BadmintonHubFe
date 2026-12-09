@@ -1,12 +1,27 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
 import { adminGuard } from './core/guards/admin.guard';
+import { customerGuard } from './core/guards/customer.guard';
 import { AppLayoutComponent } from './layout/app-layout/app-layout.component';
 
 export const routes: Routes = [
   {
     path: 'login',
     loadComponent: () => import('./features/auth/login.component').then(m => m.LoginComponent)
+  },
+  // ---- Khu vực khách hàng tự phục vụ ----
+  { path: 'khach/dang-nhap', loadComponent: () => import('./features/customer/auth/customer-login.component').then(m => m.CustomerLoginComponent), title: 'Đăng nhập khách hàng | BadmintonHub' },
+  { path: 'khach/dang-ky', loadComponent: () => import('./features/customer/auth/customer-register.component').then(m => m.CustomerRegisterComponent), title: 'Đăng ký | BadmintonHub' },
+  { path: 'khach/xac-thuc', loadComponent: () => import('./features/customer/auth/customer-verify.component').then(m => m.CustomerVerifyComponent), title: 'Xác thực email | BadmintonHub' },
+  {
+    path: 'khach',
+    loadComponent: () => import('./features/customer/layout/customer-layout.component').then(m => m.CustomerLayoutComponent),
+    canActivate: [customerGuard],
+    children: [
+      { path: 'dat-san', loadComponent: () => import('./features/customer/book/customer-book.component').then(m => m.CustomerBookComponent), title: 'Đặt sân | BadmintonHub' },
+      { path: 'lich-cua-toi', loadComponent: () => import('./features/customer/bookings/customer-bookings.component').then(m => m.CustomerBookingsComponent), title: 'Lịch của tôi | BadmintonHub' },
+      { path: '', redirectTo: 'dat-san', pathMatch: 'full' }
+    ]
   },
   {
     path: '',

@@ -16,6 +16,14 @@ declare module '@angular/common/http' {
     message: string;
     error?: any;
     url?: string | null;
+    headers: HttpHeaders;
+  }
+  export class HttpContextToken<T> {
+    constructor(defaultValue: () => T);
+  }
+  export class HttpContext {
+    set<T>(token: HttpContextToken<T>, value: T): HttpContext;
+    get<T>(token: HttpContextToken<T>): T;
   }
   export type HttpInterceptorFn = (req: any, next: any) => any;
   export function provideHttpClient(...features: any[]): any;

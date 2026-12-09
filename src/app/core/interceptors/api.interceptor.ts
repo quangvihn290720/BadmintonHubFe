@@ -4,6 +4,7 @@ import { catchError, switchMap, throwError } from 'rxjs';
 import { ApiConfigService } from '../services/api-config.service';
 import { AuthService } from '../services/auth.service';
 import { getFriendlyErrorMessage } from '../constants/error-messages';
+import { CUSTOMER_REQUEST } from '../customer/customer-http';
 
 const AUTH_PATHS = ['/auth/login', '/auth/refresh', '/auth/logout'];
 
@@ -13,6 +14,11 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
   let apiReq = req;
   const isAuthRequest = AUTH_PATHS.some(path => req.url.includes(path));
   const isLoginRequest = req.url.includes('/auth/login');
+
+  // Khu vực khách hàng tự quản lý token và lỗi của mình
+  if (req.context.get(CUSTOMER_REQUEST)) {
+    return next(req.clone({ setHeaders: { 'X-Request-Id': crypto.randomUUID() } }));
+  }
 
   if (req.url.startsWith('/')) {
     apiReq = req.clone({

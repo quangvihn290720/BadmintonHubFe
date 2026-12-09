@@ -1,0 +1,70 @@
+<section class="page-head">
+  <div>
+    <h1>Lịch của tôi</h1>
+    <p>Tự check-in khi đến sân (từ 30 phút trước giờ chơi). Hủy online trước giờ chơi ít nhất 2 tiếng.</p>
+  </div>
+  <a routerLink="/khach/dat-san" class="btn-new"><app-icon name="add" [size]="18" />Đặt sân mới</a>
+</section>
+
+@if (message()) { <div class="notice success" role="status"><app-icon name="check_circle" [size]="20" /><span>{{ message() }}</span></div> }
+@if (error()) { <div class="notice error" role="alert"><app-icon name="error" [size]="20" /><span>{{ error() }}</span></div> }
+
+<div class="tabs" role="tablist">
+  <button type="button" role="tab" [attr.aria-selected]="tab() === 'upcoming'" [class.active]="tab() === 'upcoming'" (click)="tab.set('upcoming')">
+    Sắp tới <span class="count">{{ upcoming().length }}</span>
+  </button>
+  <button type="button" role="tab" [attr.aria-selected]="tab() === 'history'" [class.active]="tab() === 'history'" (click)="tab.set('history')">
+    Lịch sử <span class="count">{{ history().length }}</span>
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="skeleton"></div><div class="skeleton"></div>
+} @else if (visible().length === 0) {
+  <div class="empty">
+    <app-icon name="event_busy" [size]="36" />
+    <p>{{ tab() === 'upcoming' ? 'Bạn chưa có lịch sắp tới.' : 'Chưa có lịch sử đặt sân.' }}</p>
+    @if (tab() === 'upcoming') { <a routerLink="/khach/dat-san" class="btn-new">Đặt sân ngay</a> }
+  </div>
+} @else {
+  <ul class="list">
+    @for (v of visible(); track v.booking.lichdatId) {
+      <li class="card">
+        <div class="when">
+          <span class="date">{{ v.dateLabel }}</span>
+          <span class="time">{{ v.timeLabel }}</span>
+        </div>
+        <div class="meta">
+          <span class="court"><app-icon name="sports_tennis" [size]="16" />{{ v.booking.loaisanCode }}</span>
+          <span class="code">Mã {{ v.booking.lichdatCode }}</span>
+          @if (v.booking.status === 'HOAN_THANH' && v.booking.finalAmount > 0) { <span class="code">Thanh toán: {{ formatMoney(v.booking.finalAmount) }}</span> }
+          @if (v.booking.cancelledReason) { <span class="code">Lý do hủy: {{ v.booking.cancelledReason }}</span> }
+          @if (v.hint) { <span class="hint">{{ v.hint }}</span> }
+        </div>
+        <span class="badge" [class]="'badge ' + status[v.booking.status].cls">{{ status[v.booking.status].label }}</span>
+        @if (v.booking.status === 'DA_COC') {
+          <div class="actions">
+            <button type="button" class="btn-checkin" [disabled]="!v.canCheckIn || busyId() === v.booking.lichdatId" (click)="checkIn(v)">
+              <app-icon name="how_to_reg" [size]="18" />Check-in
+            </button>
+            <button type="button" class="btn-cancel" [disabled]="!v.canCancel || busyId() === v.booking.lichdatId" (click)="askCancel(v)">Hủy lịch</button>
+          </div>
+        }
+      </li>
+    }
+  </ul>
+}
+
+@if (cancelTarget(); as target) {
+  <div class="modal-backdrop" (click)="cancelTarget.set(null)"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="cancel-title">
+    <h2 id="cancel-title">Hủy lịch {{ target.booking.lichdatCode }}?</h2>
+    <p>{{ target.booking.loaisanCode }} · {{ target.dateLabel }} · {{ target.timeLabel }}</p>
+    <label for="reason">Lý do (không bắt buộc)</label>
+    <textarea id="reason" rows="3" maxlength="200" [value]="cancelReason()" (input)="onReason($event)" placeholder="Ví dụ: bận việc đột xuất"></textarea>
+    <div class="modal-actions">
+      <button type="button" class="btn-secondary" (click)="cancelTarget.set(null)">Giữ lịch</button>
+      <button type="button" class="btn-danger" (click)="confirmCancel()">Xác nhận hủy</button>
+    </div>
+  </div>
+}
