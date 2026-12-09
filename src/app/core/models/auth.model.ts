@@ -14,6 +14,19 @@ export interface LoginResponse {
   nhanvienId?: string;
   username: string;
   role: BackendRole;
+  refreshToken?: string;
+  refreshExpiresIn?: number;
+}
+
+export interface RefreshResponse {
+  accessToken: string;
+  tokenType: string;
+  expiresIn: number;
+  refreshToken: string;
+  refreshExpiresIn: number;
+  subjectId: string;
+  username: string;
+  role: BackendRole;
 }
 
 export interface AuthSession {
@@ -24,4 +37,6 @@ export interface AuthSession {
   backendRole: BackendRole;
   accessToken: string;
   expiresAt: number;
+  refreshToken?: string;
+  refreshExpiresAt?: number;
 }

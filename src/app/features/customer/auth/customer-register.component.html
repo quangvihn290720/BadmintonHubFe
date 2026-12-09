@@ -1,0 +1,77 @@
+<div class="auth-page">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="brand-mark"><app-icon name="sports_tennis" [size]="24" /></div>
+      <div>
+        <h1>BadmintonHub</h1>
+        <p>Đặt sân cầu lông trực tuyến</p>
+      </div>
+    </div>
+
+    @if (registeredEmail()) {
+      <h2 class="title">Kiểm tra email của bạn</h2>
+      <div class="alert alert-success" role="status">
+        <app-icon name="mark_email_read" [size]="18" />
+        <span>Chúng tôi đã gửi liên kết xác thực tới <strong>{{ registeredEmail() }}</strong>. Liên kết có hiệu lực trong 24 giờ.</span>
+      </div>
+      @if (error()) {
+        <div class="alert alert-error" role="alert" style="margin-top: 12px"><app-icon name="error" [size]="18" /><span>{{ error() }}</span></div>
+      }
+      <p class="subtitle" style="margin-top: 16px">
+        Không nhận được email?
+        <button type="button" class="btn-link" (click)="resend()" [disabled]="resendState() !== 'idle'">
+          {{ resendState() === 'sending' ? 'Đang gửi…' : resendState() === 'sent' ? 'Đã gửi lại' : 'Gửi lại' }}
+        </button>
+      </p>
+      <a class="btn-primary-block" routerLink="/khach/dang-nhap" style="text-decoration: none">Đến trang đăng nhập</a>
+    } @else {
+      <h2 class="title">Tạo tài khoản</h2>
+      <p class="subtitle">Đặt sân, theo dõi và tự check-in khi đến sân.</p>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        @if (error()) {
+          <div class="alert alert-error" role="alert"><app-icon name="error" [size]="18" /><span>{{ error() }}</span></div>
+        }
+
+        <div class="field" [class.invalid]="invalid('fullName')">
+          <label for="fullName">Họ và tên</label>
+          <input id="fullName" formControlName="fullName" autocomplete="name" placeholder="Nguyễn Văn A" />
+          @if (invalid('fullName')) { <span class="error-text">Họ tên 2–100 ký tự, chỉ gồm chữ cái</span> }
+        </div>
+
+        <div class="row-2">
+          <div class="field" [class.invalid]="invalid('email')">
+            <label for="email">Email</label>
+            <input id="email" type="email" formControlName="email" autocomplete="email" placeholder="ban@email.com" />
+            @if (invalid('email')) { <span class="error-text">Email không hợp lệ</span> }
+          </div>
+          <div class="field" [class.invalid]="invalid('phoneNumber')">
+            <label for="phone">Số điện thoại</label>
+            <input id="phone" type="tel" formControlName="phoneNumber" autocomplete="tel" placeholder="0912345678" />
+            @if (invalid('phoneNumber')) { <span class="error-text">Số điện thoại không hợp lệ</span> }
+          </div>
+        </div>
+
+        <div class="field" [class.invalid]="invalid('password')">
+          <label for="password">Mật khẩu</label>
+          <input id="password" type="password" formControlName="password" autocomplete="new-password" />
+          @if (invalid('password')) { <span class="error-text">Tối thiểu 8 ký tự, gồm cả chữ và số</span> } @else { <span class="hint">Tối thiểu 8 ký tự, gồm cả chữ và số</span> }
+        </div>
+
+        <div class="field" [class.invalid]="invalid('confirmPassword')">
+          <label for="confirm">Nhập lại mật khẩu</label>
+          <input id="confirm" type="password" formControlName="confirmPassword" autocomplete="new-password" />
+          @if (invalid('confirmPassword')) { <span class="error-text">{{ form.controls.confirmPassword.value ? 'Mật khẩu nhập lại không khớp' : 'Vui lòng nhập lại mật khẩu' }}</span> }
+        </div>
+
+        <button type="submit" class="btn-primary-block" [disabled]="loading()">
+          @if (loading()) { <span class="spinner"></span> } @else { Đăng ký }
+        </button>
+      </form>
+
+      <div class="footer-links">
+        <span>Đã có tài khoản? <a routerLink="/khach/dang-nhap">Đăng nhập</a></span>
+      </div>
+    }
+  </div>
+</div>

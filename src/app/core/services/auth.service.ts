@@ -1,11 +1,11 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import { Observable, of, throwError } from 'rxjs';
+import { catchError, finalize, map, shareReplay, tap } from 'rxjs/operators';
 import { API_ENDPOINTS } from '../constants/api-endpoints';
 import { ApiResponse } from '../models/api-response.model';
-import { AuthSession, BackendRole, LoginResponse } from '../models/auth.model';
+import { AuthSession, BackendRole, LoginResponse, RefreshResponse } from '../models/auth.model';
 import { BackendEmployee } from '../models/backend-api.model';
 import { ApiConfigService } from './api-config.service';
 import { getFriendlyErrorMessage } from '../constants/error-messages';
@@ -37,6 +37,7 @@ export class AuthService {
   private readonly http = inject(HttpClient);
   private readonly apiConfig = inject(ApiConfigService);
   private readonly STORAGE_KEY = 'badmintonhub_auth';
+  private refreshInFlight$: Observable<string> | null = null;
 
   private readonly staffListSignal = signal<StaffMember[]>([]);
   readonly staffList = this.staffListSignal.asReadonly();
@@ -72,7 +73,9 @@ export class AuthService {
   }
 
   addStaff(staff: Omit<StaffMember, 'id'>): void {
-    const local: StaffMember = { id: crypto.randomUUID(), ...staff };
+    // Không giữ mật khẩu trong state của UI
+    const { password: _password, ...withoutPassword } = staff;
+    const local: StaffMember = { id: crypto.randomUUID(), ...withoutPassword };
     this.staffListSignal.update(list => [...list, local]);
     if (this.apiConfig.isMockMode()) {
       return;
@@ -82,7 +85,7 @@ export class AuthService {
     (this.http.post(API_ENDPOINTS.ADMIN.EMPLOYEES, {
       fullName: staff.name,
       username: staff.username,
-      password: staff.password || 'admin123',
+      password: staff.password,
       role: staff.role === 'admin' ? 'ADMIN' : 'THU_NGAN',
       status: 'ACTIVE'
     }, { headers }) as Observable<ApiResponse<BackendEmployee>>)
@@ -148,7 +151,9 @@ export class AuthService {
             role: toUiRole(data.role),
             backendRole: data.role,
             accessToken: data.accessToken,
-            expiresAt: Date.now() + data.expiresIn * 1000
+            expiresAt: Date.now() + data.expiresIn * 1000,
+            refreshToken: data.refreshToken,
+            refreshExpiresAt: data.refreshExpiresIn ? Date.now() + data.refreshExpiresIn * 1000 : undefined
           });
         }),
         map(response => ({
@@ -172,7 +177,53 @@ export class AuthService {
       );
   }
 
+  /** Có refresh token còn hạn để xin access token mới hay không. */
+  canRefresh(): boolean {
+    const session = this.readSession();
+    return !!session?.refreshToken && (session.refreshExpiresAt ?? 0) > Date.now();
+  }
+
+  /**
+   * Xin cặp token mới bằng refresh token (backend xoay vòng refresh token mỗi lần dùng).
+   * Nhiều request 401 cùng lúc chỉ gây ra một lần gọi /auth/refresh.
+   */
+  refreshAccessToken(): Observable<string> {
+    const session = this.readSession();
+    if (!session?.refreshToken) {
+      return throwError(() => new Error('No refresh token'));
+    }
+    if (!this.refreshInFlight$) {
+      this.refreshInFlight$ = (this.http.post(API_ENDPOINTS.AUTH.REFRESH, { refreshToken: session.refreshToken }) as Observable<ApiResponse<RefreshResponse>>)
+        .pipe(
+          map(response => {
+            const data = response.data;
+            if (!response.success || !data?.accessToken) {
+              throw new Error('Refresh failed');
+            }
+            this.storeSession({
+              ...session,
+              accessToken: data.accessToken,
+              expiresAt: Date.now() + data.expiresIn * 1000,
+              refreshToken: data.refreshToken,
+              refreshExpiresAt: Date.now() + data.refreshExpiresIn * 1000
+            });
+            return data.accessToken;
+          }),
+          finalize(() => {
+            this.refreshInFlight$ = null;
+          }),
+          shareReplay(1)
+        );
+    }
+    return this.refreshInFlight$;
+  }
+
   logout(): void {
+    const refreshToken = this.readSession()?.refreshToken;
+    if (refreshToken && !this.apiConfig.isMockMode()) {
+      // Thu hồi refresh token phía server (không chặn việc đăng xuất ở client)
+      this.http.post(API_ENDPOINTS.AUTH.LOGOUT, { refreshToken }).pipe(catchError(() => of(null))).subscribe();
+    }
     localStorage.removeItem(this.STORAGE_KEY);
     this.apiConfig.setToken(null);
     this.currentUser.set(null);
@@ -181,7 +232,10 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     const session = this.readSession();
-    return !!session?.accessToken && session.expiresAt > Date.now();
+    if (!session?.accessToken) {
+      return false;
+    }
+    return session.expiresAt > Date.now() || (!!session.refreshToken && (session.refreshExpiresAt ?? 0) > Date.now());
   }
 
   getCurrentStaff(): AuthSession | null {
