@@ -99,6 +99,7 @@ export class AuthService {
   }
 
   updateStaff(updated: Partial<StaffMember> & { id: string }): void {
+    const previousRole = this.staffListSignal().find(staff => staff.id === updated.id)?.role;
     this.staffListSignal.update(list => {
       const idx = list.findIndex(staff => staff.id === updated.id);
       if (idx === -1) {
@@ -118,6 +119,11 @@ export class AuthService {
       return;
     }
 
+    // Only call the API when the role really changed: QUAN_LY shows as 'admin' in the UI,
+    // so re-sending it on every edit would silently promote a manager to ADMIN.
+    if (!updated.role || updated.role === previousRole) {
+      return;
+    }
     const role = updated.role === 'admin' ? 'ADMIN' : 'THU_NGAN';
     (this.http.patch(API_ENDPOINTS.ADMIN.EMPLOYEE_ROLE(existing.id), { role }) as Observable<ApiResponse<BackendEmployee>>)
       .pipe(catchError(() => of(null)))
@@ -131,7 +137,12 @@ export class AuthService {
     }
     (this.http.patch(API_ENDPOINTS.ADMIN.EMPLOYEE_STATUS(id), { status: 'INACTIVE' }) as Observable<ApiResponse<BackendEmployee>>)
       .pipe(catchError(() => of(null)))
-      .subscribe();
+      .subscribe(response => {
+        if (!response) {
+          // Rejected (e.g. own account or last ADMIN): restore the row that was removed optimistically.
+          this.fetchStaff();
+        }
+      });
   }
 
   login(username: string, password: string): Observable<{ success: boolean; message: string }> {

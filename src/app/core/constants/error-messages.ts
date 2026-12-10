@@ -28,15 +28,19 @@ export const ERROR_MESSAGES: Record<string, string> = {
   'Booking is already cancelled': 'Đơn đặt sân đã bị hủy trước đó.',
   'Playing booking cannot be cancelled': 'Không thể hủy đơn đặt sân đang chơi.',
   'Booking code must not be blank': 'Mã đơn đặt sân không được để trống.',
-  'Booking not found': 'Không tìm thấy đơn đặt sân.'
+  'Booking not found': 'Không tìm thấy đơn đặt sân.',
+  'You cannot change the status of your own account': 'Bạn không thể khóa hoặc thay đổi trạng thái tài khoản của chính mình.',
+  'You cannot change the role of your own account': 'Bạn không thể thay đổi vai trò của chính tài khoản mình.',
+  'At least one active ADMIN account is required': 'Hệ thống phải còn ít nhất một tài khoản ADMIN đang hoạt động.'
 };
 
 export function getFriendlyErrorMessage(code?: string, defaultMessage?: string): string {
-  if (code && ERROR_MESSAGES[code]) {
-    return ERROR_MESSAGES[code];
-  }
+  // A known backend message is more specific than its code (most rule violations share VALIDATION_ERROR).
   if (defaultMessage && ERROR_MESSAGES[defaultMessage]) {
     return ERROR_MESSAGES[defaultMessage];
+  }
+  if (code && ERROR_MESSAGES[code]) {
+    return ERROR_MESSAGES[code];
   }
   if (defaultMessage?.includes('Invalid credentials')) {
     return 'Tên đăng nhập hoặc mật khẩu không chính xác.';

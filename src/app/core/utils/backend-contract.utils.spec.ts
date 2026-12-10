@@ -95,4 +95,14 @@ describe('backend-contract utils', () => {
     expect(getFriendlyErrorMessage('CUSTOMER_BLACKLIST')).toBe('Khách hàng nằm trong danh sách đen.');
     expect(getFriendlyErrorMessage('PROMOTION_NOT_SAN_SONG')).toBe('Khuyến mãi không khả dụng.');
   });
+
+  it('prefers a known backend message over its generic error code', () => {
+    expect(getFriendlyErrorMessage('VALIDATION_ERROR', 'At least one active ADMIN account is required'))
+      .toBe('Hệ thống phải còn ít nhất một tài khoản ADMIN đang hoạt động.');
+    expect(getFriendlyErrorMessage('VALIDATION_ERROR', 'You cannot change the status of your own account'))
+      .toBe('Bạn không thể khóa hoặc thay đổi trạng thái tài khoản của chính mình.');
+    expect(getFriendlyErrorMessage('VALIDATION_ERROR', 'You cannot change the role of your own account'))
+      .toBe('Bạn không thể thay đổi vai trò của chính tài khoản mình.');
+    expect(getFriendlyErrorMessage('VALIDATION_ERROR', 'some unmapped message')).toBe('Dữ liệu không hợp lệ.');
+  });
 });
