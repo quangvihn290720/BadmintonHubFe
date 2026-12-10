@@ -11,13 +11,12 @@ API base URL is read in this order:
 1. `window.__BADMINTONHUB_CONFIG__.apiBaseUrl` from `public/env.js`
 2. Angular environment fallback in `src/environments/environment*.ts`
 
-For Vercel, set one of these environment variables before build:
+For a static build, set one of these environment variables before build (the build script writes `public/env.js`):
 
-- `BADMINTONHUB_API_BASE_URL=https://<render-service>.onrender.com`
-- or `VITE_API_BASE_URL=https://<render-service>.onrender.com`
-- or `NG_APP_API_BASE_URL=https://<render-service>.onrender.com`
+- `BADMINTONHUB_API_BASE_URL=https://api-badminton.quangvinh.me`
+- or `VITE_API_BASE_URL=...` / `NG_APP_API_BASE_URL=...`
 
-The build script generates `public/env.js`. The app accepts either the Render root URL or the full `/api/v1` URL.
+The app accepts either the API root URL or the full `/api/v1` URL.
 
 Local demo startup:
 
@@ -67,28 +66,12 @@ If the UI cannot connect, confirm:
 - frontend origin `http://127.0.0.1:4200` is also allowed by backend CORS
 - local storage key `badmintonhub_mock_mode` is not forcing mock mode
 
-## Vercel Deployment
+## Production Deployment
 
-Recommended Vercel settings:
+Production is served from a VPS by Nginx (see `deploy/` in the BadmintonHubBe repo) behind a Cloudflare Tunnel at
+`https://badminton.quangvinh.me`. Nginx serves `/env.js` with the API URL, so the environment fallback is not used there.
 
-- Framework preset: Angular
-- Build command: `npm run build`
-- Output directory: `dist/BadmintonHub/browser`
-- Environment variable: `BADMINTONHUB_API_BASE_URL=https://<render-service>.onrender.com`
-
-The included `vercel.json` rewrites SPA routes to `index.html`.
-
-After deploying the frontend, set backend CORS:
-
-```text
-APP_CORS_ALLOWED_ORIGINS=https://<your-vercel-domain>
-```
-
-If login works locally but fails on Vercel, check:
-
-- Render backend is awake and `https://<render-service>.onrender.com/api/v1/health` returns success.
-- Vercel generated `env.js` contains the Render URL.
-- Render `APP_CORS_ALLOWED_ORIGINS` includes the exact Vercel origin.
+Vercel is retired: `vercel.json` sets `git.deploymentEnabled: false`, so pushes no longer trigger Vercel deployments.
 
 ## Development server
 

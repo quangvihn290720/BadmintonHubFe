@@ -1,8 +1,6 @@
 {
-  "rewrites": [
-    {
-      "source": "/((?!env\\.js|favicon\\.ico|assets/.*).*)",
-      "destination": "/index.html"
-    }
-  ]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": false
+  }
 }

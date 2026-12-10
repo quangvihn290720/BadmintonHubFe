@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  backendUrl: 'https://badmintonhubbe.onrender.com',
-  apiBaseUrl: 'https://badmintonhubbe.onrender.com/api/v1',
+  backendUrl: 'https://api-badminton.quangvinh.me',
+  apiBaseUrl: 'https://api-badminton.quangvinh.me/api/v1',
   useMockApi: false,
 };
