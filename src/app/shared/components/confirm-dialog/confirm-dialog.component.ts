@@ -43,7 +43,7 @@ import { dialogIconName } from '../app-icon/dialog-icon.util';
   styles: [`
     .dialog-overlay {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px);
+      background: rgba(20, 20, 21, 0.5);
       display: flex; align-items: center; justify-content: center;
       z-index: 1000; animation: fadeIn 0.2s ease;
     }
@@ -57,17 +57,17 @@ import { dialogIconName } from '../app-icon/dialog-icon.util';
     .dialog-error { border-top: 4px solid var(--color-error); }
     .dialog-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
     .dialog-icon { color: var(--text-primary); }
-    .dialog-title { font-size: 18px; font-weight: 700; color: var(--text-primary); margin: 0; }
+    .dialog-title { font-size: 18px; font-weight: 600; color: var(--text-primary); margin: 0; }
     .dialog-body p { font-size: 14px; color: var(--text-secondary); line-height: 1.6; margin: 0 0 8px 0; }
     .dialog-detail { background: var(--bg-secondary); padding: 12px; border-radius: 8px; font-size: 13px !important; color: var(--text-primary) !important; border-left: 3px solid var(--color-warning); }
     .dialog-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 20px; flex-wrap: wrap; }
-    .dialog-btn { padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all 0.2s; }
+    .dialog-btn { padding: 10px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
     .btn-primary { background: var(--color-primary); color: white; }
-    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:hover { background: var(--accent-hover); }
     .btn-danger { background: var(--color-error); color: white; }
-    .btn-danger:hover { background: #b91c1c; }
+    .btn-danger:hover { background: var(--negative); }
     .btn-secondary { background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border-color); }
-    .btn-secondary:hover { background: #e2e8f0; }
+    .btn-secondary:hover { background: var(--hairline); }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     @keyframes slideUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
   `],

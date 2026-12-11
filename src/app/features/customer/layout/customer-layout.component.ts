@@ -11,7 +11,7 @@ import { CustomerAuthService } from '../../../core/customer/customer-auth.servic
     <header class="topbar">
       <div class="inner">
         <a class="brand" routerLink="/khach/dat-san">
-          <span class="brand-mark"><app-icon name="sports_tennis" [size]="20" /></span>
+          <span class="brand-mark"><app-icon name="sports_tennis" [size]="16" /></span>
           <span class="brand-name">BadmintonHub</span>
         </a>
         <nav aria-label="Khu vực khách hàng">
@@ -27,25 +27,29 @@ import { CustomerAuthService } from '../../../core/customer/customer-auth.servic
     <main class="content"><router-outlet /></main>
   `,
   styles: [`
-    :host { display: block; min-height: 100vh; background: var(--bg-primary); }
-    .topbar { position: sticky; top: 0; z-index: 20; background: #fff; border-bottom: 1px solid var(--border-color); }
-    .inner { max-width: 1120px; margin: 0 auto; padding: 0 20px; height: 60px; display: flex; align-items: center; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--color-dark); font-weight: 800; font-size: 17px; }
-    .brand-mark { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, #16a34a, #2563eb); }
+    :host { display: block; min-height: 100vh; background: var(--surface-page); }
+    .topbar { position: sticky; top: 0; z-index: 20; background: rgba(250, 250, 250, 0.96); border-bottom: 1px solid var(--hairline); }
+    .inner { max-width: 1120px; height: 56px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 32px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text-primary); font-size: 16px; font-weight: 600; text-decoration: none; }
+    .brand-mark { width: 28px; height: 28px; border-radius: var(--radius-md); display: grid; place-items: center; background: var(--accent); color: #fff; }
     nav { display: flex; gap: 4px; }
-    nav a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; font-weight: 600; }
-    nav a:hover { background: var(--bg-secondary); color: var(--text-primary); }
-    nav a.active { background: #eff6ff; color: var(--color-primary); }
+    nav a { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; }
+    nav a:hover { background: var(--surface-raised); color: var(--text-primary); }
+    nav a.active { background: var(--surface-sunken); color: var(--text-primary); font-weight: 500; }
     .account { margin-left: auto; display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .email { color: var(--text-secondary); font-size: 13px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .logout { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border-color); background: #fff; border-radius: var(--radius-md); padding: 7px 12px; cursor: pointer; font: inherit; font-weight: 600; color: var(--text-primary); }
-    .logout:hover { border-color: #fecaca; color: var(--color-error); }
-    .content { max-width: 1120px; margin: 0 auto; padding: 24px 20px 120px; }
+    .email { max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--text-muted); }
+    .logout {
+      display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+      border: 1px solid var(--hairline-strong); border-radius: var(--radius-md); background: var(--surface-card);
+      font: inherit; font-size: 13px; color: var(--text-secondary); cursor: pointer;
+    }
+    .logout:hover { color: var(--negative); border-color: rgba(220, 38, 38, 0.3); }
+    .content { max-width: 1120px; margin: 0 auto; padding: 32px 20px 128px; animation: page-enter var(--dur-enter) var(--ease) both; }
     @media (max-width: 720px) {
       .inner { gap: 12px; padding: 0 12px; }
       .brand-name, .email, nav a span, .logout span { display: none; }
-      nav a { padding: 8px; }
-      .content { padding: 16px 12px 140px; }
+      nav a { padding: 0 8px; }
+      .content { padding: 20px 12px 144px; }
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush

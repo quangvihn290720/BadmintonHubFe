@@ -1,7 +1,7 @@
 <section class="page-head">
   <div>
     <h1>Lịch của tôi</h1>
-    <p>Tự check-in khi đến sân (từ 30 phút trước giờ chơi). Hủy online trước giờ chơi ít nhất 2 tiếng.</p>
+    <p>Tự check-in khi đến sân, từ 30 phút trước giờ chơi. Hủy trực tuyến được nếu còn ít nhất 2 tiếng trước giờ chơi.</p>
   </div>
   <a routerLink="/khach/dat-san" class="btn-new"><app-icon name="add" [size]="18" />Đặt sân mới</a>
 </section>
@@ -23,8 +23,8 @@
 } @else if (visible().length === 0) {
   <div class="empty">
     <app-icon name="event_busy" [size]="36" />
-    <p>{{ tab() === 'upcoming' ? 'Bạn chưa có lịch sắp tới.' : 'Chưa có lịch sử đặt sân.' }}</p>
-    @if (tab() === 'upcoming') { <a routerLink="/khach/dat-san" class="btn-new">Đặt sân ngay</a> }
+    <p>{{ tab() === 'upcoming' ? 'Bạn chưa có lịch sắp tới' : 'Chưa có lịch sử đặt sân' }}</p>
+    @if (tab() === 'upcoming') { <a routerLink="/khach/dat-san" class="btn-new">Đặt sân</a> }
   </div>
 } @else {
   <ul class="list">

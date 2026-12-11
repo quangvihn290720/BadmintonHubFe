@@ -28,20 +28,22 @@ import { TopbarComponent } from '../topbar/topbar.component';
       display: flex;
       flex-direction: column;
       min-width: 0;
-      margin-left: 260px;
-      transition: margin-left 0.3s ease;
+      margin-left: 248px;
     }
     .sidebar-collapsed .main-area {
-      margin-left: 72px;
+      margin-left: 64px;
     }
     .main-content {
       flex: 1;
-      padding: 24px;
+      padding: 24px 32px 48px;
       overflow-y: auto;
     }
     @media (max-width: 768px) {
       .main-area {
         margin-left: 0;
+      }
+      .main-content {
+        padding: 16px;
       }
     }
   `],

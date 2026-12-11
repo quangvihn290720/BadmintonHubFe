@@ -20,7 +20,7 @@ import { AppIconComponent } from '../app-icon/app-icon.component';
     .error-title { font-size: 18px; font-weight: 600; color: var(--color-error); margin: 0 0 8px 0; }
     .error-message { font-size: 14px; color: var(--text-secondary); margin: 0 0 16px 0; max-width: 320px; }
     .retry-btn { padding: 8px 20px; background: var(--color-primary); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background 0.2s; }
-    .retry-btn:hover { background: #1d4ed8; }
+    .retry-btn:hover { background: var(--accent-hover); }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

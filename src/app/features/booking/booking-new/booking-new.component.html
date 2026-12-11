@@ -1,6 +1,6 @@
 <div class="booking-new">
   <div class="page-header">
-    <h2 class="page-title"><app-icon name="sports_tennis" [size]="22" /> Đặt sân mới</h2>
+    <h2 class="page-title">Đặt sân mới</h2>
     <p class="page-subtitle">Điền thông tin để đặt sân cầu lông</p>
   </div>
   <div class="form-layout">
@@ -17,7 +17,7 @@
             <div class="form-group">
               <label class="form-label">Loại sân <span class="required">*</span></label>
               <select formControlName="courtType" class="form-input" (change)="onCourtTypeChange()">
-                <option value="">-- Chọn loại sân --</option>
+                <option value="">Chọn loại sân</option>
                 <option value="standard">Standard</option>
                 <option value="vip">VIP</option>
               </select>
@@ -26,7 +26,7 @@
             <div class="form-group">
               <label class="form-label">Sân ưu tiên <span class="required">*</span></label>
               <select formControlName="courtId" class="form-input">
-                <option value="">-- Chọn sân --</option>
+                <option value="">Chọn sân</option>
                 @for (court of filteredCourts(); track court.id) {
                 <option [value]="court.id">{{ court.name }} - {{ court.description }}</option>
                 }
@@ -36,7 +36,7 @@
             <div class="form-group">
               <label class="form-label">Giờ bắt đầu <span class="required">*</span></label>
               <select formControlName="startTime" class="form-input">
-                <option value="">-- Chọn giờ --</option>
+                <option value="">Chọn giờ</option>
                 @for (slot of timeSlots(); track slot.id) {
                 <option [value]="slot.startTime">{{ slot.startTime }}</option>
                 }
@@ -46,7 +46,7 @@
             <div class="form-group">
               <label class="form-label">Giờ kết thúc <span class="required">*</span></label>
               <select formControlName="endTime" class="form-input">
-                <option value="">-- Chọn giờ --</option>
+                <option value="">Chọn giờ</option>
                 @for (slot of endTimeSlots(); track slot.id) {
                 <option [value]="slot.endTime">{{ slot.endTime }}</option>
                 }
@@ -94,7 +94,7 @@
       <div class="modal-card select-modal" style="max-width: 460px; padding: 24px;" (click)="$event.stopPropagation()">
         <div class="modal-header"
           style="border: none; padding: 0 0 16px 0; background: none; display: flex; justify-content: space-between; align-items: center;">
-          <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: var(--text-primary);"><app-icon name="search" [size]="18" /> Kết quả kiểm tra lịch
+          <h3 style="margin: 0; font-size: 18px; font-weight: 600; color: var(--text-primary);"><app-icon name="search" [size]="18" /> Kết quả kiểm tra lịch
             trống</h3>
           <button class="close-btn" type="button" (click)="closeResultModal()"
             style="font-size: 20px; border: none; background: none; cursor: pointer; color: var(--text-secondary);"><app-icon name="close" [size]="20" /></button>
@@ -105,7 +105,7 @@
           <div class="result-card result-success"
             style="border: none; padding: 0; background: none; text-align: center; border-top: none;">
             <div class="result-icon" style="font-size: 48px; margin-bottom: 12px;"><app-icon name="check_circle" [size]="22" /></div>
-            <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">Lịch trống!
+            <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 8px 0; color: var(--text-primary);">Lịch trống
             </h3>
             <p style="font-size: 14px; color: var(--text-secondary); margin: 0 0 16px 0;">Sân {{ getCourtName() }} ngày
               {{ bookingForm.controls.date.value }} từ {{ bookingForm.controls.startTime.value }} - {{
@@ -121,7 +121,7 @@
             </div>
             }
             <button class="btn btn-primary btn-lg"
-              style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; border-radius: 8px;"
+              style="width: 100%; justify-content: center; padding: 12px; font-weight: 600; border-radius: 8px;"
               (click)="onContinue(); closeResultModal()">Tiếp tục <span class="material-symbols-outlined">
                 arrow_forward
               </span></button>
@@ -131,7 +131,7 @@
           <div class="result-card result-error"
             style="border: none; padding: 0; background: none; text-align: center; border-top: none;">
             <div class="result-icon" style="font-size: 48px; margin-bottom: 12px;"><app-icon name="cancel" [size]="22" /></div>
-            <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">Trùng lịch!
+            <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 8px 0; color: var(--text-primary);">Trùng lịch
             </h3>
             <p style="font-size: 14px; color: var(--text-secondary); margin: 0 0 16px 0;">{{ res.message }}</p>
             @if (res.conflictBooking) {
@@ -145,7 +145,7 @@
             </div>
             }
             <button class="btn btn-secondary btn-lg"
-              style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; border-radius: 8px;"
+              style="width: 100%; justify-content: center; padding: 12px; font-weight: 600; border-radius: 8px;"
               (click)="closeResultModal()">Quay lại chỉnh sửa</button>
           </div>
           }
@@ -154,8 +154,8 @@
           <div class="result-card result-warning"
             style="border: none; padding: 0; background: none; text-align: center; border-top: none;">
             <div class="result-icon" style="font-size: 48px; margin-bottom: 12px;"><app-icon name="warning" [size]="22" /></div>
-            <h3 style="font-size: 20px; font-weight: 700; margin: 0 0 8px 0; color: var(--text-primary);">Khách hàng
-              thuộc danh sách đen!</h3>
+            <h3 style="font-size: 20px; font-weight: 600; margin: 0 0 8px 0; color: var(--text-primary);">Khách hàng
+              thuộc danh sách đen</h3>
             <p style="font-size: 14px; color: var(--text-secondary); margin: 0 0 16px 0;"><strong>{{ blacklistCust.name
                 }}</strong> ({{ blacklistCust.phone }})</p>
             <div class="blacklist-reason"
@@ -164,10 +164,10 @@
             <div class="blacklist-actions"
               style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; flex-direction: column;">
               <button class="btn btn-warning btn-lg"
-                style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; border-radius: 8px;"
+                style="width: 100%; justify-content: center; padding: 12px; font-weight: 600; border-radius: 8px;"
                 (click)="onContinueBlacklist(); closeResultModal()"><app-icon name="bolt" [size]="22" /> Tiếp tục với cọc 100%</button>
               <button class="btn btn-danger btn-lg"
-                style="width: 100%; justify-content: center; padding: 12px; font-weight: 700; border-radius: 8px;"
+                style="width: 100%; justify-content: center; padding: 12px; font-weight: 600; border-radius: 8px;"
                 (click)="onRefuseService(); closeResultModal()"><app-icon name="block" [size]="18" /> Từ chối phục vụ</button>
             </div>
           </div>

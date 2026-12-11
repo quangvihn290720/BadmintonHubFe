@@ -352,7 +352,7 @@ export class DashboardComponent implements OnInit {
       next: (result: unknown) => {
         const discount = Number((result as { discountAmount?: number })?.discountAmount ?? 0);
         this.appliedDiscount.set(discount);
-        this.showToast(`Áp dụng mã ${code} thành công!`, 'success');
+        this.showToast(`Áp dụng mã ${code} thành công`, 'success');
       },
       error: (err) => this.showToast(err.error?.message || 'Mã khuyến mãi không hợp lệ.', 'error')
     });
@@ -407,7 +407,7 @@ export class DashboardComponent implements OnInit {
           this.customerService.addCompletedBooking(booking.customerPhone, booking.customerName, grandTotal);
           this.bookingService.clearPendingServices(booking.id);
           this.showCheckoutModal.set(false);
-          this.showToast('Hoàn tất ca chơi và thanh toán thành công!', 'success');
+          this.showToast('Hoàn tất ca chơi và thanh toán thành công', 'success');
         },
         error: () => this.showToast('Không thể hoàn tất ca chơi. Vui lòng thử lại.', 'error')
       });
@@ -515,7 +515,7 @@ export class DashboardComponent implements OnInit {
       ).subscribe({
         next: () => {
           this.showCancelConfirmModal.set(false);
-          this.showToast('Đã hủy lịch đặt sân thành công!', 'success');
+          this.showToast('Đã hủy lịch đặt sân thành công', 'success');
         },
         error: () => this.showToast('Không thể hủy lịch đặt sân.', 'error')
       });
@@ -597,7 +597,7 @@ export class DashboardComponent implements OnInit {
     };
 
     if (toMin(start) >= toMin(end)) {
-      this.showToast('Thời gian bắt đầu phải trước thời gian kết thúc!', 'error');
+      this.showToast('Thời gian bắt đầu phải trước thời gian kết thúc', 'error');
       return;
     }
 
@@ -610,7 +610,7 @@ export class DashboardComponent implements OnInit {
 
     this.bookingService.rescheduleBooking(booking.id, courtId, courtName, date, start, end).subscribe({
       next: () => {
-        this.showToast('Thay đổi lịch đặt sân thành công!', 'success');
+        this.showToast('Thay đổi lịch đặt sân thành công', 'success');
         this.showRescheduleModal.set(false);
       },
       error: () => this.showToast('Không thể đổi lịch đặt sân.', 'error')

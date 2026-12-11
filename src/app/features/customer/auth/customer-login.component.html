@@ -1,4 +1,5 @@
 <div class="auth-page">
+  <div class="auth-main">
   <div class="auth-card">
     <div class="brand">
       <div class="brand-mark"><app-icon name="sports_tennis" [size]="24" /></div>
@@ -9,7 +10,7 @@
     </div>
 
     <h2 class="title">Đăng nhập</h2>
-    <p class="subtitle">Dành cho khách hàng đã có tài khoản.</p>
+    <p class="subtitle">Đặt sân và xem lịch đã đặt của bạn</p>
 
     <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
       @if (info()) {
@@ -51,4 +52,6 @@
       <a routerLink="/login">Nhân viên đăng nhập</a>
     </div>
   </div>
+  </div>
+  <app-court-board-preview class="auth-visual" caption="Chọn ngày, xem khung giờ còn trống của từng sân và giữ chỗ ngay. Đến sân chỉ cần check-in" />
 </div>

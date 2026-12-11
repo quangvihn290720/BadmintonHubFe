@@ -1,7 +1,7 @@
 <div class="booking-confirm">
   <div class="page-header">
     <div>
-      <h2 class="page-title"><app-icon name="assignment" [size]="22" /> Xác nhận đặt sân</h2>
+      <h2 class="page-title">Xác nhận đặt sân</h2>
       <p class="page-subtitle">Kiểm tra thông tin và thanh toán cọc</p>
     </div>
     <button class="btn-outline" (click)="goBack()"><span class="material-symbols-outlined">
@@ -144,7 +144,7 @@
       </div>
       <div class="modal-body">
         <p style="font-size: 13px; color: var(--text-secondary);">Demo mock QR — bấm mô phỏng thanh toán để xác nhận cọc.</p>
-        <pre style="white-space: pre-wrap; word-break: break-all; background: #0f172a; color: #e2e8f0; padding: 12px; border-radius: 8px; font-size: 11px;">{{ qrPayload() }}</pre>
+        <pre style="white-space: pre-wrap; word-break: break-all; background: var(--text-primary); color: var(--hairline); padding: 12px; border-radius: 8px; font-size: 11px;">{{ qrPayload() }}</pre>
       </div>
       <div class="modal-footer">
         <button class="btn btn-secondary" (click)="skipQrPayment()">Bỏ qua</button>

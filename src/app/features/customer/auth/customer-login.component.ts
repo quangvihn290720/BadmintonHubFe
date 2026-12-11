@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
+import { CourtBoardPreviewComponent } from '../../../shared/components/court-board-preview/court-board-preview.component';
 import { AppIconComponent } from '../../../shared/components/app-icon/app-icon.component';
 import { CustomerAuthService } from '../../../core/customer/customer-auth.service';
 import { customerErrorMessage } from '../../../core/customer/customer-errors';
@@ -9,7 +10,7 @@ import { customerErrorMessage } from '../../../core/customer/customer-errors';
 @Component({
   selector: 'app-customer-login',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, AppIconComponent],
+  imports: [CourtBoardPreviewComponent, ReactiveFormsModule, RouterLink, AppIconComponent],
   templateUrl: './customer-login.component.html',
   styleUrl: './customer-auth.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

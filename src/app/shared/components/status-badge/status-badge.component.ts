@@ -17,23 +17,19 @@ import { Component, input, ChangeDetectionStrategy } from '@angular/core';
   `,
   styles: [`
     .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 13px; color: var(--text-secondary); white-space: nowrap;
     }
-    .badge-available { background: rgba(22, 163, 74, 0.1); color: var(--color-success); }
-    .badge-deposited { background: rgba(37, 99, 235, 0.1); color: var(--color-primary); }
-    .badge-playing { background: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
-    .badge-cancelled { background: rgba(220, 38, 38, 0.1); color: var(--color-error); }
-    .badge-completed { background: rgba(100, 116, 139, 0.1); color: #64748b; }
-    .badge-paid { background: rgba(22, 163, 74, 0.1); color: var(--color-success); }
-    .badge-pending { background: rgba(245, 158, 11, 0.1); color: var(--color-warning); }
-    .badge-partial { background: rgba(37, 99, 235, 0.1); color: var(--color-primary); }
+    .badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #a3a3a3; flex-shrink: 0; }
+    .badge-available::before { background: var(--hairline-strong); box-shadow: inset 0 0 0 1px var(--text-muted); }
+    .badge-deposited::before, .badge-partial::before { background: var(--info); }
+    .badge-playing { color: var(--accent-ink); }
+    .badge-playing::before { background: var(--accent); }
+    .badge-paid::before { background: var(--positive); }
+    .badge-pending { color: var(--warning); }
+    .badge-pending::before { background: #d97706; }
+    .badge-cancelled { color: var(--negative); }
+    .badge-cancelled::before { background: var(--negative); }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush
 })

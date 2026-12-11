@@ -109,7 +109,7 @@ export class CustomerBookingsComponent implements OnInit, OnDestroy {
     this.api.checkIn(view.booking.lichdatId).subscribe({
       next: updated => {
         this.replace(updated);
-        this.message.set(`Check-in thành công ${updated.lichdatCode}. Chúc bạn chơi vui!`);
+        this.message.set(`Check-in thành công ${updated.lichdatCode}. Chúc bạn chơi vui`);
       },
       error: (err: unknown) => {
         this.busyId.set(null);

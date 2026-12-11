@@ -1,7 +1,7 @@
 <div class="page">
   <div class="page-header">
     <div class="page-header-main">
-      <h2 class="page-title"><app-icon name="credit_card" [size]="22" /> Thanh toán & Quản lý giao dịch</h2>
+      <h2 class="page-title">Thanh toán</h2>
       <p class="page-subtitle">Theo dõi hóa đơn theo <strong>ngày chơi sân</strong> — cọc có thể thu trước ngày chơi</p>
     </div>
     <div class="filter-controls-group date-picker-group">
@@ -19,11 +19,11 @@
   <div class="stats-row">
     <div class="mini-stat">
       <span class="mini-label">Chờ thu (cọc / còn lại) — {{ selectedDate() }}</span>
-      <span class="mini-value text-warning">{{ pendingCount() }} hóa đơn</span>
+      <span class="mini-value">{{ pendingCount() }} hóa đơn</span>
     </div>
     <div class="mini-stat">
       <span class="mini-label">Đã thanh toán hoàn tất</span>
-      <span class="mini-value text-success">{{ paidCount() }} hóa đơn</span>
+      <span class="mini-value">{{ paidCount() }} hóa đơn</span>
     </div>
     <div class="mini-stat">
       <span class="mini-label">Dự kiến thu theo lịch chơi</span>
@@ -156,8 +156,8 @@
         </div>
         }
 
-        <div class="bill-tally-card" style="background: #1e293b; margin-top: 8px;">
-          <h4 class="bill-title" style="color: #cbd5e1; border-bottom: 1px dashed #475569;"><app-icon name="receipt_long" [size]="18" /> HÓA ĐƠN CHI TIẾT</h4>
+        <div class="bill-tally-card" style="background: var(--text-primary); margin-top: 8px;">
+          <h4 class="bill-title" style="color: var(--hairline-strong); border-bottom: 1px dashed var(--text-secondary);"><app-icon name="receipt_long" [size]="18" /> HÓA ĐƠN CHI TIẾT</h4>
           <div class="bill-rows">
             <div class="bill-row"><span>Tiền sân gốc:</span><span>{{ formatCurrency(booking.totalAmount) }}</span></div>
 
@@ -175,14 +175,14 @@
             </div>
             @for (srv of booking.additionalServices; track srv.name) {
             <div
-              style="font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between; padding-left: 12px;">
+              style="font-size: 11px; color: var(--text-muted); display: flex; justify-content: space-between; padding-left: 12px;">
               <span>- {{ srv.name }} (x{{ srv.quantity }}):</span>
               <span>{{ formatCurrency(srv.price * srv.quantity) }}</span>
             </div>
             }
             }
 
-            <div class="bill-row bill-grand-total" style="border-top: 1px solid #475569; padding-top: 8px;">
+            <div class="bill-row bill-grand-total" style="border-top: 1px solid var(--text-secondary); padding-top: 8px;">
               <span>TỔNG CỘNG HÓA ĐƠN:</span>
               <span>{{ formatCurrency(getGrandTotal(booking)) }}</span>
             </div>
@@ -192,23 +192,23 @@
 
             @if (booking.status === 'completed') {
             <div class="bill-row text-warning"
-              style="border-top: 1px dashed #475569; padding-top: 8px; font-size: 15px; font-weight: 700;">
+              style="border-top: 1px dashed var(--text-secondary); padding-top: 8px; font-size: 15px; font-weight: 600;">
               <span>ĐÃ THANH TOÁN THÊM:</span>
               <span>{{ formatCurrency(booking.checkoutAmount || 0) }}</span>
             </div>
-            <div class="bill-row" style="font-size: 11px; color: #94a3b8; padding-top: 4px;">
+            <div class="bill-row" style="font-size: 11px; color: var(--text-muted); padding-top: 4px;">
               <span>Phương thức thanh toán thêm:</span>
               <span>{{ getPaymentMethodLabel(booking.checkoutPaymentMethod) }}</span>
             </div>
             @if (booking.checkoutTime) {
-            <div class="bill-row" style="font-size: 11px; color: #94a3b8;">
+            <div class="bill-row" style="font-size: 11px; color: var(--text-muted);">
               <span>Thời gian checkout:</span>
               <span>{{ booking.checkoutTime }}</span>
             </div>
             }
             } @else {
             <div class="bill-row text-warning"
-              style="border-top: 1px dashed #475569; padding-top: 8px; font-size: 15px; font-weight: 700;">
+              style="border-top: 1px dashed var(--text-secondary); padding-top: 8px; font-size: 15px; font-weight: 600;">
               <span>SỐ TIỀN CẦN THU THÊM:</span>
               <span>{{ formatCurrency(getGrandTotal(booking) - booking.deposit) }}</span>
             </div>

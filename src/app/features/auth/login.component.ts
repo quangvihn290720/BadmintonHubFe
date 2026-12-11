@@ -1,4 +1,5 @@
 import { AppIconComponent } from '../../shared/components/app-icon/app-icon.component';
+import { CourtBoardPreviewComponent } from '../../shared/components/court-board-preview/court-board-preview.component';
 import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -6,9 +7,9 @@ import { AuthService } from '../../core/services/auth.service';
 
 @Component({
   selector: 'app-login',
-  imports: [AppIconComponent, ReactiveFormsModule, RouterLink],
+  imports: [AppIconComponent, CourtBoardPreviewComponent, ReactiveFormsModule, RouterLink],
   templateUrl: './login.component.html',
-  styleUrl: './login.component.scss',
+  styleUrls: ['../customer/auth/customer-auth.scss', './login.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LoginComponent {

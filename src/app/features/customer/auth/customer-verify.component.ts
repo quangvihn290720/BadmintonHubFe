@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { CourtBoardPreviewComponent } from '../../../shared/components/court-board-preview/court-board-preview.component';
 import { AppIconComponent } from '../../../shared/components/app-icon/app-icon.component';
 import { CustomerAuthService } from '../../../core/customer/customer-auth.service';
 import { customerErrorMessage } from '../../../core/customer/customer-errors';
@@ -7,9 +8,10 @@ import { customerErrorMessage } from '../../../core/customer/customer-errors';
 @Component({
   selector: 'app-customer-verify',
   standalone: true,
-  imports: [RouterLink, AppIconComponent],
+  imports: [CourtBoardPreviewComponent, RouterLink, AppIconComponent],
   template: `
     <div class="auth-page">
+      <div class="auth-main">
       <div class="auth-card">
         <div class="brand">
           <div class="brand-mark"><app-icon name="sports_tennis" [size]="24" /></div>
@@ -20,7 +22,7 @@ import { customerErrorMessage } from '../../../core/customer/customer-errors';
             <div class="alert alert-info" role="status"><app-icon name="hourglass_top" [size]="18" /><span>Đang xác thực email…</span></div>
           }
           @case ('success') {
-            <div class="alert alert-success" role="status"><app-icon name="verified" [size]="18" /><span>Xác thực thành công! Bạn có thể đăng nhập để đặt sân.</span></div>
+            <div class="alert alert-success" role="status"><app-icon name="verified" [size]="18" /><span>Email đã được xác thực. Bạn có thể đăng nhập để đặt sân.</span></div>
             <a class="btn-primary-block" routerLink="/khach/dang-nhap" style="margin-top: 16px; text-decoration: none">Đăng nhập</a>
           }
           @case ('error') {
@@ -29,6 +31,8 @@ import { customerErrorMessage } from '../../../core/customer/customer-errors';
           }
         }
       </div>
+      </div>
+      <app-court-board-preview class="auth-visual" caption="Chọn ngày, xem khung giờ còn trống của từng sân và giữ chỗ ngay. Đến sân chỉ cần check-in" />
     </div>
   `,
   styleUrl: './customer-auth.scss',

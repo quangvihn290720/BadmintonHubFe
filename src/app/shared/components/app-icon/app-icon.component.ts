@@ -21,10 +21,10 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       line-height: 1;
     }
     .app-icon {
-      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
     }
     .app-icon-filled {
-      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      font-variation-settings: 'FILL' 1, 'wght' 300, 'GRAD' 0, 'opsz' 20;
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush

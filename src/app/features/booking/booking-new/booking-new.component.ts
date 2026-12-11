@@ -223,7 +223,7 @@ export class BookingNewComponent implements OnInit {
     // Past date/time checks
     const todayStr = new Date().toISOString().split('T')[0];
     if (f.date < todayStr) {
-      this.checkResult.set({ hasConflict: true, message: 'Lỗi: Không thể đặt sân trong quá khứ! Vui lòng chọn ngày hôm nay hoặc tương lai.' });
+      this.checkResult.set({ hasConflict: true, message: 'Lỗi: Không thể đặt sân trong quá khứ. Vui lòng chọn ngày hôm nay hoặc tương lai.' });
       this.showResultModal.set(true);
       this.isChecking.set(false);
       return;
@@ -235,7 +235,7 @@ export class BookingNewComponent implements OnInit {
       const [sh, sm] = f.startTime.split(':').map(Number);
       const startMin = sh * 60 + sm;
       if (startMin < currentMin) {
-        this.checkResult.set({ hasConflict: true, message: 'Lỗi: Giờ bắt đầu đã trôi qua! Vui lòng chọn khung giờ hiện tại hoặc tương lai.' });
+        this.checkResult.set({ hasConflict: true, message: 'Lỗi: Giờ bắt đầu đã trôi qua. Vui lòng chọn khung giờ hiện tại hoặc tương lai.' });
         this.showResultModal.set(true);
         this.isChecking.set(false);
         return;

@@ -1,7 +1,7 @@
 <section class="page-head">
   <div>
     <h1>Đặt sân</h1>
-    <p>Chọn ngày, thời lượng và khung giờ còn trống. Thanh toán tại quầy khi đến sân.</p>
+    <p>Chọn ngày và thời lượng, rồi bấm vào khung giờ còn trống của sân bạn muốn. Thanh toán tại quầy khi đến sân.</p>
   </div>
 </section>
 
@@ -30,11 +30,13 @@
   </div>
   <div class="durations" role="radiogroup" aria-label="Thời lượng">
     <span class="label">Thời lượng</span>
-    @for (m of durations; track m) {
-      <button type="button" role="radio" [attr.aria-checked]="duration() === m" [class.active]="duration() === m" (click)="selectDuration(m)">
-        {{ durationLabel(m) }}
-      </button>
-    }
+    <div class="segmented">
+      @for (m of durations; track m) {
+        <button type="button" role="radio" [attr.aria-checked]="duration() === m" [class.active]="duration() === m" (click)="selectDuration(m)">
+          {{ durationLabel(m) }}
+        </button>
+      }
+    </div>
   </div>
 </section>
 
@@ -43,14 +45,14 @@
     @for (i of [1, 2, 3]; track i) { <div class="skeleton"></div> }
   </div>
 } @else if (grid().length === 0) {
-  <div class="empty"><app-icon name="sports_tennis" [size]="32" /><p>Hiện chưa có sân nào mở đặt online.</p></div>
+  <div class="empty"><app-icon name="sports_tennis" [size]="32" /><p>Hiện chưa có sân nào mở đặt trực tuyến</p></div>
 } @else {
   <section class="courts">
     @for (row of grid(); track row.court.id) {
       <article class="court">
         <header>
           <div>
-            <h2>{{ row.court.code }}</h2>
+            <h2><span class="court-tag">{{ row.court.code }}</span></h2>
             <p>{{ row.court.locationNote || 'Sân tiêu chuẩn' }}</p>
           </div>
           <div class="price">
@@ -69,20 +71,20 @@
       </article>
     }
   </section>
-  <p class="legend"><span class="sw free"></span>Còn trống <span class="sw busy"></span>Đã kín / đã qua <span class="sw sel"></span>Đang chọn</p>
+  <p class="legend"><span class="sw free"></span>Còn trống <span class="sw busy"></span>Đã kín hoặc đã qua <span class="sw sel"></span>Đang chọn</p>
 }
 
 @if (summary(); as s) {
   <aside class="summary" aria-live="polite">
     <div class="summary-inner">
       <div class="info">
-        <strong>{{ s.court.code }}</strong>
+        <span class="court-tag">{{ s.court.code }}</span>
         <span>{{ s.when }}</span>
       </div>
       <div class="total">
         <span>Tạm tính</span>
         <strong>{{ s.price }}</strong>
-        <small>Giá giờ cao điểm có thể khác, chốt tại quầy</small>
+        <small>Giá giờ cao điểm có thể khác, quầy chốt khi thanh toán</small>
       </div>
       <button type="button" class="btn-confirm" (click)="confirm()" [disabled]="submitting()">
         {{ submitting() ? 'Đang đặt…' : 'Xác nhận đặt sân' }}

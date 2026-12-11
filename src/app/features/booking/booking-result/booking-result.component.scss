@@ -59,10 +59,9 @@
 
 .success-title {
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--color-success);
   margin: 16px 0 6px 0;
-  letter-spacing: -0.5px;
 }
 
 .success-subtitle {
@@ -77,25 +76,22 @@
   align-items: center;
   gap: 6px;
   padding: 20px;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  background: var(--accent);
   border-radius: 12px;
   margin-bottom: 20px;
   color: white;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  
 }
 
 .code-label {
   font-size: 11px;
   opacity: 0.8;
-  text-transform: uppercase;
-  letter-spacing: 1px;
   font-weight: 600;
 }
 
 .code-value {
   font-size: 24px;
-  font-weight: 800;
-  letter-spacing: 2px;
+  font-weight: 600;
   font-family: 'Courier New', monospace;
 }
 
@@ -154,7 +150,7 @@
 
 .detail-value.highlight {
   color: var(--color-primary);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .result-actions {
@@ -172,9 +168,9 @@
   border: none;
   border-radius: 10px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
   width: 100%;
   font-family: inherit;
 }
@@ -185,9 +181,8 @@
 }
 
 .btn-primary:hover {
-  background: #1d4ed8;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  background: var(--accent-hover);
+  
 }
 
 .btn-outline {
@@ -199,7 +194,7 @@
 .btn-outline:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
-  background: rgba(37, 99, 235, 0.02);
+  background: rgba(21, 128, 61, 0.02);
 }
 
 .btn-success {
@@ -209,6 +204,5 @@
 
 .btn-success:hover {
   background: #15803d;
-  transform: translateY(-1px);
   box-shadow: 0 4px 12px rgba(22, 163, 74, 0.2);
 }

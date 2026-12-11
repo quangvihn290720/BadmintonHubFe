@@ -1,30 +1,30 @@
 <div class="page">
   <div class="page-header">
     <div>
-      <h2 class="page-title"><app-icon name="trending_up" [size]="22" /> Báo cáo & Thống kê doanh thu</h2>
+      <h2 class="page-title">Báo cáo doanh thu</h2>
       <p class="page-subtitle">Xem dữ liệu phân tích doanh thu, mật độ sân, và hiệu suất nhân viên</p>
     </div>
     
     <!-- Tab Switches -->
     <div class="tab-switches" style="display: flex; gap: 8px; background: var(--bg-secondary); padding: 4px; border-radius: 10px; border: 1px solid var(--border-color);">
-      <button class="tab-switch-btn" [class.active]="activeTab() === 'stats'" (click)="activeTab.set('stats')" style="padding: 8px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; transition: all 0.2s;"><app-icon name="analytics" [size]="22" /> Thống kê chung</button>
-      <button class="tab-switch-btn" [class.active]="activeTab() === 'transactions'" (click)="activeTab.set('transactions')" style="padding: 8px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; transition: all 0.2s;"><app-icon name="assignment" [size]="22" /> Nhật ký giao dịch</button>
+      <button class="tab-switch-btn" [class.active]="activeTab() === 'stats'" (click)="activeTab.set('stats')" style="padding: 8px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);"><app-icon name="analytics" [size]="22" /> Thống kê chung</button>
+      <button class="tab-switch-btn" [class.active]="activeTab() === 'transactions'" (click)="activeTab.set('transactions')" style="padding: 8px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 13px; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);"><app-icon name="assignment" [size]="22" /> Nhật ký giao dịch</button>
     </div>
 
     <!-- Date Select & Export controls -->
     <div class="filter-controls-group" style="display: flex; gap: 12px; align-items: center;">
       <div class="select-group" style="display: flex; align-items: center; background: white; border: 1.5px solid var(--border-color); border-radius: 8px; overflow: hidden; padding: 2px 8px;">
-        <button class="nav-day-btn" (click)="adjustDate(-1)" style="background: none; border: none; padding: 6px 8px; cursor: pointer; color: var(--text-secondary); font-weight: bold;"><app-icon name="chevron_left" [size]="20" /></button>
+        <button class="nav-day-btn" (click)="adjustDate(-1)" style="background: none; border: none; padding: 6px 8px; cursor: pointer; color: var(--text-secondary); font-weight: 600;"><app-icon name="chevron_left" [size]="20" /></button>
         <input type="date" class="form-input" [value]="selectedDate()" (change)="onDateChange($event)" style="border: none; padding: 6px; font-size: 13px; font-family: inherit; font-weight: 600; outline: none; background: transparent; color: var(--text-primary);">
-        <button class="nav-day-btn" (click)="adjustDate(1)" style="background: none; border: none; padding: 6px 8px; cursor: pointer; color: var(--text-secondary); font-weight: bold;"><app-icon name="chevron_right" [size]="20" /></button>
+        <button class="nav-day-btn" (click)="adjustDate(1)" style="background: none; border: none; padding: 6px 8px; cursor: pointer; color: var(--text-secondary); font-weight: 600;"><app-icon name="chevron_right" [size]="20" /></button>
       </div>
-      <button class="btn btn-success" (click)="exportToExcel()" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: #16a34a; color: white; border: none; border-radius: 8px; font-weight: 700; font-size: 13px; cursor: pointer; transition: all 0.2s;"><app-icon name="download" [size]="18" /> Xuất báo cáo</button>
+      <button class="btn btn-success" (click)="exportToExcel()" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; background: #16a34a; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);"><app-icon name="download" [size]="18" /> Xuất báo cáo</button>
     </div>
   </div>
 
   @if (loading()) {
     <div class="table-card" style="display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px; gap: 16px; background: white; border-radius: 12px; border: 1px solid var(--border-color);">
-      <div class="report-spinner" style="width: 40px; height: 40px; border: 4px solid rgba(37, 99, 235, 0.1); border-top-color: var(--color-primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
+      <div class="report-spinner" style="width: 40px; height: 40px; border: 4px solid rgba(21, 128, 61, 0.1); border-top-color: var(--color-primary); border-radius: 50%; animation: spin 0.8s linear infinite;"></div>
       <div class="empty-text" style="color: var(--text-secondary); font-weight: 600;">Đang tải dữ liệu...</div>
     </div>
   } @else {
@@ -111,10 +111,10 @@
               @for (srv of serviceRevenueDetails(); track srv.name) {
                 <div class="rank-item" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed var(--border-color);">
                   <div class="rank-details" style="display: flex; flex-direction: column; gap: 2px;">
-                    <span class="rank-name" style="font-weight: 700; font-size: 13px; color: var(--text-primary);">{{ srv.name }}</span>
+                    <span class="rank-name" style="font-weight: 600; font-size: 13px; color: var(--text-primary);">{{ srv.name }}</span>
                     <span class="rank-sub" style="font-size: 11px; color: var(--text-secondary);">Đã bán: {{ srv.quantity }} sản phẩm</span>
                   </div>
-                  <span class="rank-count" style="font-weight: 800; color: #f59e0b; font-size: 13.5px;">{{ formatCurrency(srv.revenue) }}</span>
+                  <span class="rank-count" style="font-weight: 600; color: #f59e0b; font-size: 13.5px;">{{ formatCurrency(srv.revenue) }}</span>
                 </div>
               } @empty {
                 <div class="empty-text" style="padding: 24px;">Chưa phát sinh doanh thu dịch vụ phụ trợ.</div>
@@ -131,10 +131,10 @@
                   <div class="density-bar-col" style="flex: 1; min-width: 20px; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; position: relative;">
                     <div class="density-bar-fill" [style.height]="slot.percent + '%'" style="width: 100%; background: var(--color-primary); border-radius: 4px 4px 0 0; min-height: 2px; transition: height 0.3s; position: relative;" [title]="slot.hour + ': ' + slot.count + ' lượt'">
                       @if (slot.count > 0) {
-                        <span class="density-val" style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 800; color: var(--text-primary);">{{ slot.count }}</span>
+                        <span class="density-val" style="position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 9px; font-weight: 600; color: var(--text-primary);">{{ slot.count }}</span>
                       }
                     </div>
-                    <span class="density-label" style="font-size: 8.5px; font-weight: 700; color: var(--text-secondary); transform: rotate(-45deg); margin-top: 12px; display: block; white-space: nowrap; width: 24px;">{{ slot.hour }}</span>
+                    <span class="density-label" style="font-size: 8.5px; font-weight: 600; color: var(--text-secondary); transform: rotate(-45deg); margin-top: 12px; display: block; white-space: nowrap; width: 24px;">{{ slot.hour }}</span>
                   </div>
                 }
               </div>
@@ -158,11 +158,11 @@
                 <tbody>
                   @for (c of topCustomers(); track c.phone; let idx = $index) {
                     <tr>
-                      <td style="padding: 12px 16px;"><span class="badge" [style.background]="idx === 0 ? '#fbbf24' : idx === 1 ? '#cbd5e1' : idx === 2 ? '#b45309' : 'rgba(37,99,235,0.08)'" [style.color]="idx < 3 ? '#0f172a' : 'var(--color-primary)'" style="display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; font-weight: bold; font-size: 11px;">{{ idx + 1 }}</span></td>
+                      <td style="padding: 12px 16px;"><span class="badge" [style.background]="idx === 0 ? '#fbbf24' : idx === 1 ? '#cbd5e1' : idx === 2 ? '#b45309' : 'rgba(37,99,235,0.08)'" [style.color]="idx < 3 ? '#0f172a' : 'var(--color-primary)'" style="display: inline-flex; width: 24px; height: 24px; border-radius: 50%; align-items: center; justify-content: center; font-weight: 600; font-size: 11px;">{{ idx + 1 }}</span></td>
                       <td style="padding: 12px 16px;"><strong>{{ c.name }}</strong></td>
                       <td style="padding: 12px 16px;"><code>{{ c.phone }}</code></td>
                       <td style="padding: 12px 16px; text-align: center;">{{ c.count }} lần</td>
-                      <td style="padding: 12px 16px; text-align: right; font-weight: 700; color: #16a34a;">{{ formatCurrency(c.spent) }}</td>
+                      <td style="padding: 12px 16px; text-align: right; font-weight: 600; color: #16a34a;">{{ formatCurrency(c.spent) }}</td>
                     </tr>
                   } @empty {
                     <tr>
@@ -183,7 +183,7 @@
         
         <!-- Staff Performance / Productivity Grid Section -->
         <div class="report-card">
-          <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 15px; font-weight: 700;"><app-icon name="work" [size]="18" /> Bảng xếp hạng năng suất nhân viên</h3>
+          <h3 style="margin-top: 0; margin-bottom: 12px; font-size: 15px; font-weight: 600;"><app-icon name="work" [size]="18" /> Bảng xếp hạng năng suất nhân viên</h3>
           <p style="font-size: 12.5px; color: var(--text-secondary); margin: 0 0 16px 0;">Đánh giá tổng số lượng booking đã tạo và tổng doanh thu do từng nhân viên xử lý thành công.</p>
           
           <div class="table-card" style="border-radius: 10px;">
@@ -201,11 +201,11 @@
                   <tr>
                     <td style="padding: 12px 16px;"><strong>{{ staff.name }}</strong></td>
                     <td style="padding: 12px 16px; text-align: center;">{{ staff.count }} đơn đặt</td>
-                    <td style="padding: 12px 16px; text-align: right; font-weight: 700; color: var(--color-primary);">{{ formatCurrency(staff.revenue) }}</td>
+                    <td style="padding: 12px 16px; text-align: right; font-weight: 600; color: var(--color-primary);">{{ formatCurrency(staff.revenue) }}</td>
                     <td style="padding: 12px 16px; text-align: center;">
                       <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-                        <span style="font-size: 11px; font-weight: bold; color: var(--text-secondary);">{{ staff.count }} BK</span>
-                        <div style="width: 100px; height: 6px; background: #e2e8f0; border-radius: 3px; overflow: hidden;">
+                        <span style="font-size: 11px; font-weight: 600; color: var(--text-secondary);">{{ staff.count }} BK</span>
+                        <div style="width: 100px; height: 6px; background: var(--hairline); border-radius: 3px; overflow: hidden;">
                           <div style="height: 100%; background: var(--color-primary); border-radius: 3px;" [style.width.%]="staff.count * 10"></div>
                         </div>
                       </div>
@@ -219,7 +219,7 @@
 
         <!-- Filter and Search Row for Transaction Logs -->
         <div class="report-card">
-          <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 15px; font-weight: 700;"><app-icon name="search" [size]="18" /> Bộ lọc & Tìm kiếm Giao dịch ngày {{ formatDate(selectedDate()) }}</h3>
+          <h3 style="margin-top: 0; margin-bottom: 16px; font-size: 15px; font-weight: 600;"><app-icon name="search" [size]="18" /> Bộ lọc & Tìm kiếm Giao dịch ngày {{ formatDate(selectedDate()) }}</h3>
           <div class="search-filter-row" style="display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap;">
             <div class="search-box-wrapper" style="position: relative; flex: 1; max-width: 380px;">
               <span class="search-icon" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%);"><app-icon name="search" [size]="18" /></span>
@@ -230,7 +230,7 @@
             
             <div class="filter-controls-group" style="display: flex; gap: 12px;">
               <div class="select-group" style="display: flex; align-items: center; gap: 8px;">
-                <label class="control-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Nhân viên:</label>
+                <label class="control-label" style="font-size: 11px; font-weight: 600;">Nhân viên:</label>
                 <select class="select-dropdown" (change)="staffFilter.set($any($event.target).value)" style="padding: 8px 12px; border: 1.5px solid var(--border-color); border-radius: 8px; font-size: 13px; outline: none; cursor: pointer;">
                   <option value="all">Tất cả nhân viên</option>
                   @for (staff of staffProductivity(); track staff.name) {
@@ -240,7 +240,7 @@
               </div>
 
               <div class="select-group" style="display: flex; align-items: center; gap: 8px;">
-                <label class="control-label" style="font-size: 11px; font-weight: 700; text-transform: uppercase;">Trạng thái:</label>
+                <label class="control-label" style="font-size: 11px; font-weight: 600;">Trạng thái:</label>
                 <select class="select-dropdown" (change)="statusFilter.set($any($event.target).value)" style="padding: 8px 12px; border: 1.5px solid var(--border-color); border-radius: 8px; font-size: 13px; outline: none; cursor: pointer;">
                   <option value="all">Tất cả trạng thái</option>
                   <option value="deposited">Đã cọc</option>
@@ -270,18 +270,18 @@
               <tbody>
                 @for (b of filteredBookings(); track b.id) {
                   <tr>
-                    <td style="padding: 12px 16px;"><span class="code" style="font-family: monospace; font-weight: bold; color: var(--color-primary);">{{ b.code }}</span></td>
+                    <td style="padding: 12px 16px;"><span class="code" style="font-family: monospace; font-weight: 600; color: var(--color-primary);">{{ b.code }}</span></td>
                     <td style="padding: 12px 16px;"><strong>{{ b.staffName || 'Hệ thống' }}</strong></td>
                     <td style="padding: 12px 16px;">{{ b.customerName }}</td>
                     <td style="padding: 12px 16px;"><code>{{ b.customerPhone || '-' }}</code></td>
                     <td style="padding: 12px 16px;">{{ b.courtName }}</td>
                     <td style="padding: 12px 16px; font-family: monospace;">{{ b.startTime }} - {{ b.endTime }}</td>
-                    <td style="padding: 12px 16px; text-align: right; font-weight: 700; color: #16a34a;">{{ formatCurrency(b.deposit) }}</td>
+                    <td style="padding: 12px 16px; text-align: right; font-weight: 600; color: #16a34a;">{{ formatCurrency(b.deposit) }}</td>
                     <td style="padding: 12px 16px; text-align: center;">
                       <span class="status-pill" 
                             [style.background]="b.status === 'completed' ? '#dcfce7' : b.status === 'cancelled' ? '#fee2e2' : b.status === 'playing' ? '#fef3c7' : '#dbeafe'"
                             [style.color]="b.status === 'completed' ? '#166534' : b.status === 'cancelled' ? '#991b1b' : b.status === 'playing' ? '#92400e' : '#1e40af'"
-                            style="display: inline-flex; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: bold;">
+                            style="display: inline-flex; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;">
                         {{ getStatusLabel(b.status) }}
                       </span>
                     </td>

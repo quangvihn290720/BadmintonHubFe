@@ -20,107 +20,86 @@ interface NavSection {
   template: `
     <aside class="sidebar" [class.collapsed]="collapsed()">
       <div class="sidebar-header">
-        <div class="logo-area">
-          <div class="logo-icon">
-            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-              <circle cx="16" cy="16" r="15" stroke="white" stroke-width="2"/>
-              <circle cx="16" cy="11" r="4" fill="white"/>
-              <path d="M10 26 C10 20, 22 20, 22 26" stroke="white" stroke-width="2" fill="none"/>
-              <line x1="20" y1="8" x2="26" y2="2" stroke="white" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="27" cy="1" r="1" fill="white"/>
-            </svg>
-          </div>
-          @if (!collapsed()) {
-            <span class="logo-text">BadmintonHub</span>
-          }
-        </div>
+        <span class="logo-mark"><app-icon name="sports_tennis" [size]="18" /></span>
+        @if (!collapsed()) {
+          <span class="logo-text">BadmintonHub</span>
+        }
       </div>
 
-      <nav class="sidebar-nav">
+      <nav class="sidebar-nav" aria-label="Điều hướng chính">
         @for (section of navSections(); track section.title) {
-          @if (!collapsed() && section.items.length > 0) {
-            <div class="nav-section-title">{{ section.title }}</div>
-          }
-          @for (item of section.items; track item.route) {
-            <a class="nav-item"
-               [routerLink]="item.route"
-               routerLinkActive="active"
-               [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }">
-              <span class="nav-icon"><app-icon [name]="item.icon" [size]="22" /></span>
+          @if (section.items.length > 0) {
+            <div class="nav-section">
               @if (!collapsed()) {
-                <span class="nav-label">{{ item.label }}</span>
+                <div class="nav-section-title">{{ section.title }}</div>
               }
-            </a>
+              @for (item of section.items; track item.route) {
+                <a class="nav-item"
+                   [routerLink]="item.route"
+                   routerLinkActive="active"
+                   [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
+                   [attr.title]="collapsed() ? item.label : null">
+                  <span class="nav-icon"><app-icon [name]="item.icon" [size]="18" /></span>
+                  @if (!collapsed()) {
+                    <span class="nav-label">{{ item.label }}</span>
+                  }
+                </a>
+              }
+            </div>
           }
         }
       </nav>
 
       @if (!collapsed()) {
-        <div class="sidebar-footer">
-          <div class="version-info">v1.0.0 · BadmintonHub</div>
-        </div>
+        <div class="sidebar-footer">BadmintonHub · v1.0.0</div>
       }
     </aside>
   `,
   styles: [`
     .sidebar {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 260px;
-      background: var(--color-dark); color: white;
-      display: flex; flex-direction: column;
-      transition: width 0.3s ease; z-index: 100; overflow: hidden;
+      position: fixed; top: 0; left: 0; bottom: 0; width: 248px; z-index: 100;
+      display: flex; flex-direction: column; overflow: hidden;
+      background: #0f0f10; color: var(--text-on-inverse);
+      transition: width var(--dur-enter) var(--ease);
     }
-    .sidebar.collapsed { width: 72px; }
+    .sidebar.collapsed { width: 64px; }
     .sidebar-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 20px 16px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 10px; height: 64px; padding: 0 16px; flex-shrink: 0;
     }
-    .logo-area { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .logo-icon {
-      flex-shrink: 0; width: 40px; height: 40px;
-      background: var(--color-primary); border-radius: 10px;
-      display: flex; align-items: center; justify-content: center;
+    .logo-mark {
+      flex-shrink: 0; width: 32px; height: 32px; border-radius: var(--radius-md);
+      display: grid; place-items: center; background: var(--accent); color: #fff;
     }
-    .logo-text { font-size: 18px; font-weight: 700; white-space: nowrap; letter-spacing: -0.3px; }
-    .collapse-btn {
-      background: none; border: none; color: rgba(255,255,255,0.5);
-      cursor: pointer; padding: 4px; border-radius: 6px; transition: all 0.2s; flex-shrink: 0;
-    }
-    .collapse-btn:hover { color: white; background: rgba(255,255,255,0.1); }
-    .sidebar-nav {
-      flex: 1; padding: 12px 8px;
-      display: flex; flex-direction: column; gap: 2px; overflow-y: auto;
-    }
+    .logo-text { font-size: 16px; font-weight: 600; white-space: nowrap; }
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 8px 12px 16px; }
+    .nav-section + .nav-section { margin-top: 24px; }
     .nav-section-title {
-      font-size: 10px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.4);
-      padding: 16px 12px 6px 12px;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
+      padding: 0 8px; margin-bottom: 8px;
+      font-size: 12px; font-weight: 500; color: var(--text-on-inverse-muted); white-space: nowrap;
     }
     .nav-item {
-      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
-      border-radius: 8px; color: rgba(255,255,255,0.65);
-      text-decoration: none; font-size: 14px; font-weight: 500;
-      transition: all 0.2s; white-space: nowrap;
+      display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 8px;
+      border-radius: var(--radius-md); color: var(--text-on-inverse-muted);
+      text-decoration: none; font-size: 14px; white-space: nowrap;
     }
-    .nav-item:hover { color: white; background: rgba(255,255,255,0.08); }
+    .nav-item + .nav-item { margin-top: 2px; }
+    .nav-item:hover { color: var(--text-on-inverse); background: #19191b; }
     .nav-item.active {
-      color: white; background: var(--color-primary);
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+      color: #fff; background: var(--surface-inverse-raised);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
-    .nav-icon {
-      flex-shrink: 0; width: 22px; height: 22px;
-      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    .nav-item.active .nav-icon { color: #4ade80; }
+    .nav-icon { flex-shrink: 0; width: 20px; display: grid; place-items: center; }
+    .nav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-footer {
+      padding: 16px 20px; font-family: var(--font-mono); font-size: 12px; color: #6b6b70;
     }
-    .nav-label { min-width: 0; }
-    .sidebar-footer { padding: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
-    .version-info { font-size: 11px; color: rgba(255,255,255,0.3); text-align: center; }
-    .sidebar.collapsed .sidebar-header { justify-content: center; padding: 20px 8px; }
-    .sidebar.collapsed .nav-item { justify-content: center; padding: 10px; }
+    .sidebar.collapsed .sidebar-header { justify-content: center; padding: 0; }
+    .sidebar.collapsed .sidebar-nav { padding: 8px; }
+    .sidebar.collapsed .nav-item { justify-content: center; padding: 0; }
     @media (max-width: 768px) {
-      .sidebar { transform: translateX(-100%); }
-      .sidebar:not(.collapsed) { transform: translateX(0); box-shadow: 4px 0 24px rgba(0,0,0,0.3); }
+      .sidebar { transform: translateX(-100%); transition: transform var(--dur-enter) var(--ease); }
+      .sidebar:not(.collapsed) { transform: none; box-shadow: var(--shadow-float); }
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -135,32 +114,32 @@ export class SidebarComponent {
     const isAdmin = this.authService.currentUser()?.role === 'admin';
     const sections: NavSection[] = [
       {
-        title: 'VẬN HÀNH',
+        title: 'Vận hành',
         items: [
-          { label: 'Lịch sân & Lưới giờ', route: '/dashboard', icon: 'calendar_month' },
-          { label: 'Đặt sân mới', route: '/booking/new', icon: 'sports_tennis' }
+          { label: 'Lịch sân', route: '/dashboard', icon: 'calendar_month' },
+          { label: 'Đặt sân mới', route: '/booking/new', icon: 'event_available' }
         ]
       },
       {
-        title: 'KINH DOANH & KHÁCH HÀNG',
+        title: 'Kinh doanh',
         items: [
-          { label: 'Thanh toán & Giao dịch', route: '/payment', icon: 'credit_card' },
-          { label: 'Quản lý khách hàng', route: '/customers', icon: 'groups' }
+          { label: 'Thanh toán', route: '/payment', icon: 'credit_card' },
+          { label: 'Khách hàng', route: '/customers', icon: 'groups' }
         ]
       }
     ];
 
     if (isAdmin) {
       sections.push({
-        title: 'QUẢN TRỊ VIÊN',
+        title: 'Quản trị',
         items: [
-          { label: 'Quản lý sân', route: '/courts', icon: 'stadium' },
-          { label: 'Cấu hình bảng giá', route: '/pricing', icon: 'payments' },
-          { label: 'Quản lý dịch vụ', route: '/services', icon: 'local_cafe' },
+          { label: 'Sân và loại sân', route: '/courts', icon: 'stadium' },
+          { label: 'Bảng giá', route: '/pricing', icon: 'payments' },
+          { label: 'Dịch vụ', route: '/services', icon: 'local_cafe' },
           { label: 'Khuyến mãi', route: '/promotions', icon: 'redeem' },
-          { label: 'Báo cáo & Thống kê', route: '/reports', icon: 'trending_up' },
-          { label: 'Nhật ký audit', route: '/audit', icon: 'assignment' },
-          { label: 'Tài khoản nhân viên', route: '/staff', icon: 'key' }
+          { label: 'Báo cáo', route: '/reports', icon: 'trending_up' },
+          { label: 'Nhật ký thao tác', route: '/audit', icon: 'assignment' },
+          { label: 'Nhân viên', route: '/staff', icon: 'key' }
         ]
       });
     }

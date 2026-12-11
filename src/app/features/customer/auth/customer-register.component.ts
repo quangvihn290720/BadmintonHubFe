@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { AbstractControl, NonNullableFormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CourtBoardPreviewComponent } from '../../../shared/components/court-board-preview/court-board-preview.component';
 import { AppIconComponent } from '../../../shared/components/app-icon/app-icon.component';
 import { CustomerAuthService } from '../../../core/customer/customer-auth.service';
 import { customerErrorMessage } from '../../../core/customer/customer-errors';
@@ -14,7 +15,7 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 @Component({
   selector: 'app-customer-register',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, AppIconComponent],
+  imports: [CourtBoardPreviewComponent, ReactiveFormsModule, RouterLink, AppIconComponent],
   templateUrl: './customer-register.component.html',
   styleUrl: './customer-auth.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
