@@ -59,3 +59,21 @@
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (max-width: 900px) { .confirm-layout { grid-template-columns: 1fr; } .payment-card { position: static; } }
 @media (max-width: 480px) { .payment-methods { grid-template-columns: 1fr; } .summary-grid { grid-template-columns: 1fr; } }
+
+.qr-backdrop { position: fixed; inset: 0; z-index: 2000; background: rgba(20, 20, 21, 0.48); animation: overlay-in var(--dur-menu) var(--ease) both; }
+.qr-panel {
+  position: fixed; z-index: 2001; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(440px, calc(100vw - 32px)); padding: 24px; border-radius: var(--radius-xl);
+  background: var(--surface-card); box-shadow: var(--shadow-float);
+}
+.qr-panel h3 { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+.qr-lead { margin-top: 8px; font-size: 14px; color: var(--text-secondary); }
+.qr-transfer { margin: 20px 0 16px; border: 1px solid var(--hairline); border-radius: var(--radius-lg); }
+.qr-transfer div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 16px; }
+.qr-transfer div + div { border-top: 1px solid var(--hairline); }
+.qr-transfer dt { font-size: 13px; color: var(--text-secondary); }
+.qr-transfer dd { font-size: 14px; color: var(--text-primary); text-align: right; }
+.qr-amount { font-family: var(--font-mono); font-size: 22px !important; font-weight: 500; }
+.qr-mono { font-family: var(--font-mono); }
+.qr-sandbox { font-size: 12px; color: var(--text-muted); }
+.qr-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }

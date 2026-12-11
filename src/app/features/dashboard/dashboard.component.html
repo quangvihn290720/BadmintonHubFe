@@ -2,10 +2,12 @@
   <!-- Toast Notification -->
   @if (toastMessage()) {
   <div class="toast-notification" [class.toast-error]="toastType() === 'error'"
-    [class.toast-success]="toastType() === 'success'">
+    [class.toast-success]="toastType() === 'success'" [class.toast-info]="toastType() === 'info'">
     <span class="toast-icon">
       @if (toastType() === 'success') {
       <app-icon name="check_circle" [size]="22" />
+      } @else if (toastType() === 'info') {
+      <app-icon name="info" [size]="22" />
       } @else {
       <app-icon name="cancel" [size]="22" />
       }

@@ -52,17 +52,21 @@
           <h3>Chi tiết giá</h3>
         </div>
         <div class="price-rows">
+          @if (backendEstimate() !== null) {
+          <div class="price-row"><span>Phí sân {{ calc.hours }}h, theo bảng giá khung giờ</span><span>{{ formatCurrency(estimatedTotal()) }}</span></div>
+          } @else {
           <div class="price-row"><span>Phí sân ({{ calc.hours }}h × {{ formatCurrency(calc.pricePerHour)
               }})</span><span>{{ formatCurrency(calc.courtFee) }}</span></div>
           @if (calc.isPeak) {
-          <div class="price-row"><span>Phụ thu giờ cao điểm <app-icon name="local_fire_department" [size]="18" /></span><span class="text-warning">+{{
+          <div class="price-row"><span>Phụ thu giờ cao điểm</span><span class="text-warning">+{{
               formatCurrency(calc.peakSurcharge) }}</span></div>
           }
           @if (calc.discount > 0) {
           <div class="price-row"><span>Giảm giá</span><span class="text-success">-{{ formatCurrency(calc.discount)
               }}</span></div>
           }
-          <div class="price-row price-total"><span>Tổng cộng</span><span>{{ formatCurrency(calc.totalAmount) }}</span>
+          }
+          <div class="price-row price-total"><span>Tiền sân dự tính</span><span>{{ formatCurrency(estimatedTotal()) }}</span>
           </div>
           <div class="price-row price-deposit"><span>Cọc tối thiểu ({{ calc.depositPercent }}%)</span><span>{{
               formatCurrency(minDeposit()) }}</span></div>
@@ -101,15 +105,14 @@
             </div>
 
             @if (priceCalc()) {
-            @let calc = priceCalc()!;
             <div class="deposit-hints">
               <button type="button" class="hint-chip" (click)="setDeposit(minDeposit())">Tối thiểu · {{ formatCurrency(minDeposit()) }}</button>
               @if (!state().isBlacklistOverride) {
               <button type="button" class="hint-chip" (click)="setDeposit(halfAmount())">50% · {{
                 formatCurrency(halfAmount()) }}</button>
               }
-              <button type="button" class="hint-chip" (click)="setDeposit(calc.totalAmount)">100% · {{
-                formatCurrency(calc.totalAmount) }}</button>
+              <button type="button" class="hint-chip" (click)="setDeposit(estimatedTotal())">100% · {{
+                formatCurrency(estimatedTotal()) }}</button>
             </div>
             }
           </div>
@@ -136,19 +139,18 @@
 </div>
 
 @if (showQrModal()) {
-  <div class="modal-overlay" style="z-index: 2000;">
-    <div class="modal-card" style="max-width: 420px;">
-      <div class="modal-header">
-        <h3>Quét mã QR thanh toán (sandbox)</h3>
-      </div>
-      <div class="modal-body">
-        <p style="font-size: 13px; color: var(--text-secondary);">Demo mock QR — bấm mô phỏng thanh toán để xác nhận cọc.</p>
-        <pre style="white-space: pre-wrap; word-break: break-all; background: var(--text-primary); color: var(--hairline); padding: 12px; border-radius: 8px; font-size: 11px;">{{ qrPayload() }}</pre>
-      </div>
-      <div class="modal-footer">
-        <button class="btn btn-secondary" (click)="skipQrPayment()">Bỏ qua</button>
-        <button class="btn btn-primary" (click)="simulateQrPayment()">Mô phỏng đã thanh toán</button>
-      </div>
+  <div class="qr-backdrop"></div>
+  <section class="qr-panel" role="dialog" aria-modal="true" aria-labelledby="qr-title">
+    <h3 id="qr-title">Chuyển khoản tiền cọc</h3>
+    <p class="qr-lead">Khách chuyển khoản hoặc quét mã MOMO với nội dung bên dưới.</p>
+    <dl class="qr-transfer">
+      <div><dt>Số tiền cọc</dt><dd class="qr-amount">{{ formatCurrency(qrAmount()) }}</dd></div>
+      <div><dt>Nội dung chuyển khoản</dt><dd class="qr-mono">{{ qrBookingCode() }}</dd></div>
+    </dl>
+    <p class="qr-sandbox">Cổng thanh toán đang ở chế độ thử nghiệm, chưa nối với ngân hàng thật.</p>
+    <div class="qr-actions">
+      <button type="button" class="btn btn-secondary" (click)="skipQrPayment()">Để sau</button>
+      <button type="button" class="btn btn-primary" (click)="simulateQrPayment()">Mô phỏng đã nhận tiền</button>
     </div>
-  </div>
+  </section>
 }

@@ -38,6 +38,8 @@ export class BookingConfirmComponent implements OnInit {
   readonly depositError = signal<string>('');
   readonly showQrModal = signal(false);
   readonly qrPayload = signal('');
+  readonly qrBookingCode = signal('');
+  readonly qrAmount = signal(0);
   readonly pendingIntentId = signal('');
   readonly pendingWebhookSecret = signal('');
 
@@ -51,18 +53,23 @@ export class BookingConfirmComponent implements OnInit {
 
   /** Cọc tối thiểu backend sẽ kiểm (null khi chưa lấy được, khi đó dùng số FE tự tính). */
   readonly backendMinDeposit = signal<number | null>(null);
+  /** Tiền sân dự tính theo bảng giá khung giờ của backend (cùng cách tính lúc trả sân). */
+  readonly backendEstimate = signal<number | null>(null);
+
+  /** Tổng tiền sân dùng cho hiển thị và gợi ý cọc: ưu tiên số của backend, chưa có thì dùng số FE tự tính. */
+  readonly estimatedTotal = computed(() => {
+    const be = this.backendEstimate();
+    const calc = this.priceCalc();
+    return be !== null ? be : (calc ? calc.totalAmount : 0);
+  });
 
   readonly minDeposit = computed(() => {
     const calc = this.priceCalc();
-    const fe = calc ? calc.suggestedDeposit : 0;
     const be = this.backendMinDeposit();
-    return be === null ? fe : Math.max(fe, be);
+    return be !== null ? be : (calc ? calc.suggestedDeposit : 0);
   });
 
-  readonly halfAmount = computed(() => {
-    const calc = this.priceCalc();
-    return calc ? Math.round(calc.totalAmount * 0.5) : 0;
-  });
+  readonly halfAmount = computed(() => Math.round(this.estimatedTotal() * 0.5));
 
   ngOnInit(): void {
     const s = this.state();
@@ -85,6 +92,7 @@ export class BookingConfirmComponent implements OnInit {
           return;
         }
         this.backendMinDeposit.set(quote.minimumDeposit);
+        this.backendEstimate.set(quote.estimatedAmount);
         if ((this.paymentForm.controls.deposit.value || 0) < this.minDeposit()) {
           this.paymentForm.patchValue({ deposit: this.minDeposit() });
         }
@@ -145,7 +153,7 @@ export class BookingConfirmComponent implements OnInit {
       startTime: s.startTime!,
       endTime: s.endTime!,
       deposit,
-      totalAmount: calc.totalAmount,
+      totalAmount: this.estimatedTotal(),
       paymentMethod: finalMethod,
       note: s.note || '',
       staffName: this.staffName(),
@@ -165,13 +173,15 @@ export class BookingConfirmComponent implements OnInit {
       next: ({ booking, intent }) => {
         this.bookingStateService.setPartial({
           deposit,
-          totalAmount: calc.totalAmount,
+          totalAmount: this.estimatedTotal(),
           paymentMethod: finalMethod
         });
         this.bookingStateService.setLastCreatedBookingCode(booking.code);
         this.isSubmitting.set(false);
         if (intent) {
           this.qrPayload.set(intent.qrPayload);
+          this.qrBookingCode.set(booking.code);
+          this.qrAmount.set(deposit);
           this.pendingIntentId.set(intent.id);
           this.pendingWebhookSecret.set(intent.webhookSecret);
           this.showQrModal.set(true);

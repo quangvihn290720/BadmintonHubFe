@@ -42,9 +42,9 @@ export class DashboardComponent implements OnInit {
 
   // Toast Notification Signals
   readonly toastMessage = signal<string>('');
-  readonly toastType = signal<'success' | 'error'>('success');
+  readonly toastType = signal<'success' | 'error' | 'info'>('success');
 
-  showToast(message: string, type: 'success' | 'error' = 'success'): void {
+  showToast(message: string, type: 'success' | 'error' | 'info' = 'success'): void {
     this.toastMessage.set(message);
     this.toastType.set(type);
     setTimeout(() => {
@@ -279,7 +279,7 @@ export class DashboardComponent implements OnInit {
     event.stopPropagation();
     this.activeBooking.set(booking);
     if (booking.status === BookingStatus.PendingDeposit) {
-      this.showToast(`Lịch ${booking.code} đặt online, đang chờ khách chuyển khoản cọc. Quá hạn sẽ tự hủy`, 'error');
+      this.showToast(`Lịch ${booking.code} đặt online, đang chờ khách chuyển khoản cọc. Quá hạn sẽ tự hủy`, 'info');
     } else if (booking.status === BookingStatus.Deposited) {
       this.showCheckInModal.set(true);
     } else if (booking.status === BookingStatus.Playing) {

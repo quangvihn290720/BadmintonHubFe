@@ -1319,6 +1319,14 @@
   }
 }
 
+.toast-info {
+  border-left: 4px solid var(--text-muted);
+
+  .toast-icon {
+    color: var(--text-secondary);
+  }
+}
+
 .toast-error {
   border-left: 5px solid var(--color-error);
   .toast-icon {

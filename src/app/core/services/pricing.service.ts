@@ -6,6 +6,7 @@ import { API_ENDPOINTS } from '../constants/api-endpoints';
 import { ApiResponse } from '../models/api-response.model';
 import { BackendPriceRule } from '../models/backend-api.model';
 import { ApiConfigService } from './api-config.service';
+import { AuthService } from './auth.service';
 
 export interface PriceCalculation {
   courtFee: number;
@@ -23,6 +24,7 @@ export interface PriceCalculation {
 export class PricingService {
   private readonly http = inject(HttpClient);
   private readonly apiConfig = inject(ApiConfigService);
+  private readonly authService = inject(AuthService);
 
   private readonly rulesSignal = signal<PricingRule[]>([]);
   readonly rules = this.rulesSignal.asReadonly();
@@ -32,6 +34,11 @@ export class PricingService {
   }
 
   fetchRules(): void {
+    // API bảng giá chỉ dành cho ADMIN; nhân viên quầy gọi sẽ nhận 403 và hiện lỗi vô nghĩa.
+    // Màn quầy lấy giá và cọc tối thiểu từ /lichdats/deposit-quote của backend.
+    if (this.authService.currentUser()?.role !== 'admin') {
+      return;
+    }
 
     (this.http.get(API_ENDPOINTS.PRICING.BASE) as Observable<ApiResponse<BackendPriceRule[]>>).pipe(
       map(response => response.data || []),
