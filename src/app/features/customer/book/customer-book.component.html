@@ -1,19 +1,30 @@
 <section class="page-head">
   <div>
     <h1>Đặt sân</h1>
-    <p>Chọn ngày và thời lượng, rồi bấm vào khung giờ còn trống của sân bạn muốn. Thanh toán tại quầy khi đến sân.</p>
+    <p>Chọn ngày và thời lượng, rồi bấm vào khung giờ còn trống. Giữ chỗ bằng tiền cọc chuyển khoản, phần còn lại thanh toán tại quầy.</p>
   </div>
 </section>
 
 @if (created(); as booking) {
-  <div class="notice success" role="status">
-    <app-icon name="check_circle" [size]="22" [filled]="true" />
-    <div>
-      <strong>Đặt sân thành công — mã {{ booking.lichdatCode }}</strong>
-      <span>{{ booking.loaisanCode }} · Email xác nhận sẽ được gửi tới bạn. Đến sân trong vòng 30 phút trước giờ chơi để tự check-in.</span>
+  @if (booking.status === 'CHO_COC') {
+    <div class="notice pending" role="status">
+      <app-icon name="schedule" [size]="20" />
+      <div>
+        <strong>Đã giữ chỗ {{ booking.loaisanCode }}, mã {{ booking.lichdatCode }}</strong>
+        <span>Chuyển khoản cọc trước {{ dueTime(booking) }} để xác nhận. Quá hạn, lịch sẽ tự hủy.</span>
+      </div>
+      <button type="button" class="notice-action" (click)="depositFor.set(booking.lichdatId)">Cọc ngay</button>
     </div>
-    <a routerLink="/khach/lich-cua-toi" class="notice-link">Xem lịch của tôi</a>
-  </div>
+  } @else {
+    <div class="notice success" role="status">
+      <app-icon name="check_circle" [size]="20" />
+      <div>
+        <strong>Đặt sân thành công, mã {{ booking.lichdatCode }}</strong>
+        <span>{{ booking.loaisanCode }} · Đã nhận cọc. Đến sân trong vòng 30 phút trước giờ chơi để tự check-in.</span>
+      </div>
+      <a routerLink="/khach/lich-cua-toi" class="notice-link">Xem lịch của tôi</a>
+    </div>
+  }
 }
 @if (error()) {
   <div class="notice error" role="alert"><app-icon name="error" [size]="20" /><div><span>{{ error() }}</span></div></div>
@@ -82,13 +93,22 @@
         <span>{{ s.when }}</span>
       </div>
       <div class="total">
-        <span>Tạm tính</span>
+        <span>Tiền sân dự tính</span>
         <strong>{{ s.price }}</strong>
-        <small>Giá giờ cao điểm có thể khác, quầy chốt khi thanh toán</small>
+        <small>Phụ thu dịch vụ, giờ chơi thêm tính tại quầy</small>
       </div>
-      <button type="button" class="btn-confirm" (click)="confirm()" [disabled]="submitting()">
-        {{ submitting() ? 'Đang đặt…' : 'Xác nhận đặt sân' }}
+      <div class="total deposit">
+        <span>Cọc trước {{ s.depositPercent }}%</span>
+        <strong>{{ s.deposit ?? '…' }}</strong>
+        <small>Chuyển khoản trong 10 phút</small>
+      </div>
+      <button type="button" class="btn-confirm" (click)="confirm()" [disabled]="submitting() || !s.deposit">
+        {{ submitting() ? 'Đang giữ chỗ…' : 'Giữ chỗ và cọc' }}
       </button>
     </div>
   </aside>
+}
+
+@if (depositFor(); as id) {
+  <app-deposit-panel [bookingId]="id" (paid)="onDepositPaid($event)" (closed)="depositFor.set(null)" />
 }

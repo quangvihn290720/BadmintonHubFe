@@ -149,6 +149,19 @@ export class BookingService {
     return booking;
   }
 
+  /** Tiền cọc tối thiểu do backend tính cho khung giờ (backend từ chối tạo đơn nếu cọc thấp hơn số này). */
+  depositQuote(courtId: number, date: string, startTime: string, endTime: string): Observable<{ estimatedAmount: number; depositPercent: number; minimumDeposit: number } | null> {
+    const loaisanId = this.courtApi.getBackendCourtId(courtId);
+    if (!loaisanId) {
+      return of(null);
+    }
+    const params = { loaisanId, startTime: `${date}T${startTime}:00`, endTime: `${date}T${endTime}:00` };
+    return (this.http.get(API_ENDPOINTS.BOOKINGS.DEPOSIT_QUOTE, { params }) as Observable<ApiResponse<{ estimatedAmount: number; depositPercent: number; minimumDeposit: number }>>).pipe(
+      map(res => res.data ?? null),
+      catchError(() => of(null))
+    );
+  }
+
   createBookingAsync(data: CreateUiBookingData, optimistic?: Booking): Observable<Booking> {
     const booking = optimistic || this.optimisticBooking(data);
     const loaisanId = this.courtApi.getBackendCourtId(data.courtId);
@@ -544,9 +557,11 @@ export class BookingService {
 
   private toUiStatus(status: string): BookingStatus {
     switch (status) {
+      case 'CHO_COC':
+      case 'PENDING_DEPOSIT':
+        return BookingStatus.PendingDeposit;
       case 'DA_COC':
       case 'DEPOSITED':
-      case 'PENDING_DEPOSIT':
         return BookingStatus.Deposited;
       case 'DANG_CHOI':
       case 'PLAYING':

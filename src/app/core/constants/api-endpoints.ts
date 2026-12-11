@@ -39,6 +39,7 @@ const ADMIN = {
 
 const LICHDATS = {
   BASE: '/lichdats',
+  DEPOSIT_QUOTE: '/lichdats/deposit-quote',
   DETAIL: (id: string) => `/lichdats/${id}`,
   CHECKIN: (id: string) => `/lichdats/${id}/check-in`,
   DICH_VUS: (id: string) => `/lichdats/${id}/service-items`,

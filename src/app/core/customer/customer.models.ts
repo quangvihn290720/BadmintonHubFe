@@ -1,4 +1,4 @@
-export type CustomerBookingStatus = 'DA_COC' | 'DANG_CHOI' | 'HOAN_THANH' | 'DA_HUY';
+export type CustomerBookingStatus = 'CHO_COC' | 'DA_COC' | 'DANG_CHOI' | 'HOAN_THANH' | 'DA_HUY';
 
 export interface CustomerTokenPair {
   accessToken: string;
@@ -58,6 +58,26 @@ export interface CustomerBooking {
   depositAmount: number;
   finalAmount: number;
   cancelledReason: string | null;
+  createdAt: string | null;
+  /** Hạn chót chuyển khoản cọc, chỉ có khi status = CHO_COC */
+  depositDueAt: string | null;
+}
+
+export interface CustomerDeposit {
+  lichdatId: string;
+  lichdatCode: string;
+  bookingStatus: CustomerBookingStatus;
+  amount: number;
+  paymentStatus: 'PENDING' | 'CONFIRMED' | 'FAILED' | 'EXPIRED' | 'UNAVAILABLE' | 'NONE';
+  qrPayload: string | null;
+  dueAt: string | null;
+  simulationAvailable: boolean;
+}
+
+export interface DepositQuote {
+  estimatedAmount: number;
+  depositPercent: number;
+  minimumDeposit: number;
 }
 
 export interface ApiEnvelope<T> {

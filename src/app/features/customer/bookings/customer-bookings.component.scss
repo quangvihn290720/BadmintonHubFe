@@ -45,6 +45,8 @@
 .badge { grid-area: badge; justify-self: end; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
 .badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); }
 .badge.booked::before { background: var(--info); }
+.badge.pending { color: var(--warning); }
+.badge.pending::before { background: #d97706; }
 .badge.playing { color: var(--accent-ink); }
 .badge.playing::before { background: var(--accent); }
 .badge.done::before { background: #a3a3a3; }

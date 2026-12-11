@@ -278,7 +278,9 @@ export class DashboardComponent implements OnInit {
   onBookingCardClick(booking: Booking, event: Event): void {
     event.stopPropagation();
     this.activeBooking.set(booking);
-    if (booking.status === BookingStatus.Deposited) {
+    if (booking.status === BookingStatus.PendingDeposit) {
+      this.showToast(`Lịch ${booking.code} đặt online, đang chờ khách chuyển khoản cọc. Quá hạn sẽ tự hủy`, 'error');
+    } else if (booking.status === BookingStatus.Deposited) {
       this.showCheckInModal.set(true);
     } else if (booking.status === BookingStatus.Playing) {
       this.resetCheckoutModalData();

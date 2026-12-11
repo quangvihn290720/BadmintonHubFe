@@ -30,7 +30,9 @@ export function customerErrorMessage(err: unknown, fallback = 'Đã có lỗi x�
     case 'UNAUTHORIZED':
       return message === 'Invalid credentials' ? 'Email hoặc mật khẩu không đúng.' : 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại.';
     case 'FORBIDDEN':
-      return 'Tài khoản không có quyền thực hiện thao tác này.';
+      return message === 'Payment simulation is disabled'
+        ? 'Môi trường này không hỗ trợ mô phỏng thanh toán.'
+        : 'Tài khoản không có quyền thực hiện thao tác này.';
     case 'VALIDATION_ERROR':
       return translateValidation(message);
   }
@@ -50,6 +52,11 @@ const VALIDATION_MESSAGES: Array<[RegExp, string]> = [
   [/Online cancellation/i, 'Chỉ được hủy online trước giờ chơi ít nhất 2 tiếng. Vui lòng liên hệ quầy.'],
   [/Self check-in/i, 'Chỉ check-in được trong khoảng 30 phút trước đến 15 phút sau giờ bắt đầu.'],
   [/already cancelled/i, 'Lịch này đã được hủy trước đó.'],
+  [/Deposit has not been paid/i, 'Lịch này chưa được cọc nên chưa thể check-in.'],
+  [/deposit deadline has passed/i, 'Đã quá hạn chuyển khoản cọc. Lịch sẽ được hủy, vui lòng đặt lại.'],
+  [/not awaiting a deposit/i, 'Lịch này đã được cọc hoặc đã bị hủy.'],
+  [/No pending deposit payment/i, 'Không còn yêu cầu thanh toán cọc cho lịch này.'],
+  [/Deposit must be at least/i, 'Số tiền cọc thấp hơn mức tối thiểu.'],
   [/Only deposited lichdat can be checked in/i, 'Lịch này không ở trạng thái có thể check-in.'],
   [/Playing lichdat cannot be cancelled|Completed lichdat/i, 'Lịch đã bắt đầu hoặc hoàn thành nên không thể hủy.'],
 ];

@@ -49,6 +49,16 @@ export class BookingConfirmComponent implements OnInit {
     return this.pricingService.calculatePrice(s.courtType, s.startTime, s.endTime, s.isBlacklistOverride || false);
   });
 
+  /** Cọc tối thiểu backend sẽ kiểm (null khi chưa lấy được, khi đó dùng số FE tự tính). */
+  readonly backendMinDeposit = signal<number | null>(null);
+
+  readonly minDeposit = computed(() => {
+    const calc = this.priceCalc();
+    const fe = calc ? calc.suggestedDeposit : 0;
+    const be = this.backendMinDeposit();
+    return be === null ? fe : Math.max(fe, be);
+  });
+
   readonly halfAmount = computed(() => {
     const calc = this.priceCalc();
     return calc ? Math.round(calc.totalAmount * 0.5) : 0;
@@ -67,6 +77,17 @@ export class BookingConfirmComponent implements OnInit {
     if (calc) {
       this.paymentForm.patchValue({
         deposit: calc.suggestedDeposit
+      });
+    }
+    if (s.courtId && s.date && s.startTime && s.endTime) {
+      this.bookingService.depositQuote(s.courtId, s.date, s.startTime, s.endTime).subscribe(quote => {
+        if (!quote) {
+          return;
+        }
+        this.backendMinDeposit.set(quote.minimumDeposit);
+        if ((this.paymentForm.controls.deposit.value || 0) < this.minDeposit()) {
+          this.paymentForm.patchValue({ deposit: this.minDeposit() });
+        }
       });
     }
   }
@@ -96,7 +117,7 @@ export class BookingConfirmComponent implements OnInit {
     const calc = this.priceCalc();
     if (!calc) return;
 
-    const minDeposit = calc.suggestedDeposit;
+    const minDeposit = this.minDeposit();
     if (!deposit || deposit < minDeposit) {
       const pct = this.state().isBlacklistOverride ? '100%' : '30%';
       this.depositError.set(`Số tiền cọc tối thiểu là ${pct} (${this.formatCurrency(minDeposit)})`);

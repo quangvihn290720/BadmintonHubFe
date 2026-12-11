@@ -49,6 +49,7 @@
   <!-- Grid Legend -->
   <div class="legend">
     <div class="legend-item"><span class="legend-dot dot-available"></span> Trống</div>
+    <div class="legend-item"><span class="legend-dot dot-pending"></span> Giữ chỗ online, chờ cọc</div>
     <div class="legend-item"><span class="legend-dot dot-deposited"></span> Đã cọc, chờ check-in</div>
     <div class="legend-item"><span class="legend-dot dot-playing"></span> Đang chơi</div>
     <div class="legend-item"><span class="legend-dot dot-completed"></span> Hoàn thành</div>
@@ -130,7 +131,7 @@
 
               <!-- Absolute positioned booking cards -->
               @for (booking of getBookingsForCourt(court.id); track booking.id) {
-              <div class="booking-card" [class.card-deposited]="booking.status === 'deposited'"
+              <div class="booking-card" [class.card-pending]="booking.status === 'pending_deposit'" [class.card-deposited]="booking.status === 'deposited'"
                 [class.card-playing]="booking.status === 'playing'"
                 [class.card-completed]="booking.status === 'completed'" [style.top.px]="getBookingTop(booking)"
                 [style.height.px]="getBookingHeight(booking)"

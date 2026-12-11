@@ -64,8 +64,8 @@
           }
           <div class="price-row price-total"><span>Tổng cộng</span><span>{{ formatCurrency(calc.totalAmount) }}</span>
           </div>
-          <div class="price-row price-deposit"><span>Tiền cọc đề xuất ({{ calc.depositPercent }}%)</span><span>{{
-              formatCurrency(calc.suggestedDeposit) }}</span></div>
+          <div class="price-row price-deposit"><span>Cọc tối thiểu ({{ calc.depositPercent }}%)</span><span>{{
+              formatCurrency(minDeposit()) }}</span></div>
         </div>
       </div>
       }
@@ -96,15 +96,14 @@
             <label class="form-label">Số tiền cọc <span class="required">*</span></label>
             <div class="deposit-input-wrapper">
               <input type="number" formControlName="deposit" class="form-input deposit-input"
-                [placeholder]="'Tối thiểu ' + formatCurrency(priceCalc()?.suggestedDeposit || 0)">
+                [placeholder]="'Tối thiểu ' + formatCurrency(minDeposit())">
               <span class="currency-suffix">VNĐ</span>
             </div>
 
             @if (priceCalc()) {
             @let calc = priceCalc()!;
             <div class="deposit-hints">
-              <button type="button" class="hint-chip" (click)="setDeposit(calc.suggestedDeposit)">{{ calc.depositPercent
-                }}% · {{ formatCurrency(calc.suggestedDeposit) }}</button>
+              <button type="button" class="hint-chip" (click)="setDeposit(minDeposit())">Tối thiểu · {{ formatCurrency(minDeposit()) }}</button>
               @if (!state().isBlacklistOverride) {
               <button type="button" class="hint-chip" (click)="setDeposit(halfAmount())">50% · {{
                 formatCurrency(halfAmount()) }}</button>

@@ -1,5 +1,7 @@
 export enum BookingStatus {
   Available = 'available',
+  /** Đơn online đang giữ chỗ, chờ khách chuyển khoản cọc */
+  PendingDeposit = 'pending_deposit',
   Deposited = 'deposited',
   Playing = 'playing',
   Cancelled = 'cancelled',

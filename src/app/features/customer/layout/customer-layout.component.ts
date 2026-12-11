@@ -44,7 +44,7 @@ import { CustomerAuthService } from '../../../core/customer/customer-auth.servic
       font: inherit; font-size: 13px; color: var(--text-secondary); cursor: pointer;
     }
     .logout:hover { color: var(--negative); border-color: rgba(220, 38, 38, 0.3); }
-    .content { max-width: 1120px; margin: 0 auto; padding: 32px 20px 128px; animation: page-enter var(--dur-enter) var(--ease) both; }
+    .content { max-width: 1120px; margin: 0 auto; padding: 32px 20px 128px; animation: page-enter var(--dur-enter) var(--ease) backwards; }
     @media (max-width: 720px) {
       .inner { gap: 12px; padding: 0 12px; }
       .brand-name, .email, nav a span, .logout span { display: none; }

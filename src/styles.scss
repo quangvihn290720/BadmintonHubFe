@@ -175,7 +175,7 @@ button {
 /* ---------- Page structure ---------- */
 .page {
   max-width: 1600px;
-  animation: page-enter var(--dur-enter) var(--ease) both;
+  animation: page-enter var(--dur-enter) var(--ease) backwards;
 }
 
 @keyframes page-enter {

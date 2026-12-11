@@ -5,6 +5,7 @@ import { CustomerApiService } from '../../../core/customer/customer-api.service'
 import { customerErrorMessage } from '../../../core/customer/customer-errors';
 import { CustomerBooking, CustomerBookingStatus } from '../../../core/customer/customer.models';
 import { formatDate, formatMoney, formatTime, parseLocal } from '../customer-format';
+import { DepositPanelComponent } from '../deposit/deposit-panel.component';
 
 const CHECKIN_EARLY_MS = 30 * 60000;
 const CHECKIN_LATE_MS = 15 * 60000;
@@ -22,7 +23,8 @@ interface BookingView {
 }
 
 const STATUS: Record<CustomerBookingStatus, { label: string; cls: string }> = {
-  DA_COC: { label: 'Đã đặt', cls: 'booked' },
+  CHO_COC: { label: 'Chờ cọc', cls: 'pending' },
+  DA_COC: { label: 'Đã cọc', cls: 'booked' },
   DANG_CHOI: { label: 'Đang chơi', cls: 'playing' },
   HOAN_THANH: { label: 'Hoàn thành', cls: 'done' },
   DA_HUY: { label: 'Đã hủy', cls: 'cancelled' }
@@ -31,7 +33,7 @@ const STATUS: Record<CustomerBookingStatus, { label: string; cls: string }> = {
 @Component({
   selector: 'app-customer-bookings',
   standalone: true,
-  imports: [RouterLink, AppIconComponent],
+  imports: [RouterLink, AppIconComponent, DepositPanelComponent],
   templateUrl: './customer-bookings.component.html',
   styleUrl: './customer-bookings.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -49,6 +51,7 @@ export class CustomerBookingsComponent implements OnInit, OnDestroy {
   readonly message = signal<string | null>(null);
   readonly cancelTarget = signal<BookingView | null>(null);
   readonly cancelReason = signal('');
+  readonly depositFor = signal<string | null>(null);
   readonly status = STATUS;
   readonly formatMoney = formatMoney;
 
@@ -58,9 +61,14 @@ export class CustomerBookingsComponent implements OnInit, OnDestroy {
       const start = parseLocal(booking.startTime);
       const end = parseLocal(booking.endTime);
       const active = booking.status === 'DA_COC';
+      const awaitingDeposit = booking.status === 'CHO_COC';
       const canCheckIn = active && now >= start.getTime() - CHECKIN_EARLY_MS && now <= start.getTime() + CHECKIN_LATE_MS;
-      const canCancel = active && now < start.getTime() - CANCEL_CUTOFF_MS;
+      // Lịch chưa cọc hủy lúc nào cũng được vì chưa thu tiền
+      const canCancel = awaitingDeposit || (active && now < start.getTime() - CANCEL_CUTOFF_MS);
       let hint: string | null = null;
+      if (awaitingDeposit && booking.depositDueAt) {
+        hint = `Chuyển khoản cọc trước ${formatTime(parseLocal(booking.depositDueAt))}, quá hạn lịch sẽ tự hủy`;
+      }
       if (active && !canCheckIn && now < start.getTime() - CHECKIN_EARLY_MS) {
         hint = `Check-in mở từ ${formatTime(new Date(start.getTime() - CHECKIN_EARLY_MS))} ${start.toLocaleDateString('vi-VN')}`;
       } else if (active && now > start.getTime() + CHECKIN_LATE_MS) {
@@ -74,7 +82,7 @@ export class CustomerBookingsComponent implements OnInit, OnDestroy {
   });
 
   readonly upcoming = computed(() => this.views()
-    .filter(v => (v.booking.status === 'DA_COC' || v.booking.status === 'DANG_CHOI') && v.end.getTime() > this.now())
+    .filter(v => (v.booking.status === 'CHO_COC' || v.booking.status === 'DA_COC' || v.booking.status === 'DANG_CHOI') && v.end.getTime() > this.now())
     .sort((a, b) => a.start.getTime() - b.start.getTime()));
   readonly history = computed(() => this.views().filter(v => !this.upcoming().includes(v)).sort((a, b) => b.start.getTime() - a.start.getTime()));
   readonly visible = computed(() => (this.tab() === 'upcoming' ? this.upcoming() : this.history()));
@@ -109,13 +117,19 @@ export class CustomerBookingsComponent implements OnInit, OnDestroy {
     this.api.checkIn(view.booking.lichdatId).subscribe({
       next: updated => {
         this.replace(updated);
-        this.message.set(`Check-in thành công ${updated.lichdatCode}. Chúc bạn chơi vui`);
+        this.message.set(`Check-in thành công ${updated.lichdatCode}`);
       },
       error: (err: unknown) => {
         this.busyId.set(null);
         this.error.set(customerErrorMessage(err));
       }
     });
+  }
+
+  onDepositPaid(updated: CustomerBooking): void {
+    this.depositFor.set(null);
+    this.replace(updated);
+    this.message.set(`Đã nhận cọc cho lịch ${updated.lichdatCode}`);
   }
 
   askCancel(view: BookingView): void {
@@ -134,7 +148,7 @@ export class CustomerBookingsComponent implements OnInit, OnDestroy {
     this.api.cancel(view.booking.lichdatId, this.cancelReason().trim().slice(0, 200)).subscribe({
       next: updated => {
         this.replace(updated);
-        this.message.set(`Đã hủy lịch ${updated.lichdatCode}.`);
+        this.message.set(`Đã hủy lịch ${updated.lichdatCode}`);
       },
       error: (err: unknown) => {
         this.busyId.set(null);

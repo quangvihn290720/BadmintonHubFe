@@ -3,7 +3,7 @@ import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http
 import { Observable, defer, throwError } from 'rxjs';
 import { catchError, map, switchMap } from 'rxjs/operators';
 import { CustomerAuthService } from './customer-auth.service';
-import { ApiEnvelope, CustomerBooking, CustomerCourt, OccupiedSlot } from './customer.models';
+import { ApiEnvelope, CustomerBooking, CustomerCourt, CustomerDeposit, DepositQuote, OccupiedSlot } from './customer.models';
 
 /** API đặt sân của khách. Mọi request mang token của khách; hết hạn thì tự refresh và gửi lại 1 lần. */
 @Injectable({ providedIn: 'root' })
@@ -33,6 +33,20 @@ export class CustomerApiService {
 
   checkIn(id: string): Observable<CustomerBooking> {
     return this.authed(headers => this.http.post<ApiEnvelope<CustomerBooking>>(this.auth.url(`/bookings/${id}/check-in`), null, { headers, context: this.auth.context }));
+  }
+
+  /** Tiền sân dự tính và tiền cọc tối thiểu do backend tính (đúng số sẽ được kiểm khi đặt). */
+  depositQuote(loaisanId: string, startTime: string, endTime: string): Observable<DepositQuote> {
+    return this.authed(headers => this.http.get<ApiEnvelope<DepositQuote>>(this.auth.url('/deposit-quote'), { headers, params: { loaisanId, startTime, endTime }, context: this.auth.context }));
+  }
+
+  deposit(id: string): Observable<CustomerDeposit> {
+    return this.authed(headers => this.http.get<ApiEnvelope<CustomerDeposit>>(this.auth.url(`/bookings/${id}/deposit`), { headers, context: this.auth.context }));
+  }
+
+  /** Chỉ có ở môi trường demo: giả lập ngân hàng báo đã nhận tiền cọc. */
+  simulateDeposit(id: string): Observable<CustomerBooking> {
+    return this.authed(headers => this.http.post<ApiEnvelope<CustomerBooking>>(this.auth.url(`/bookings/${id}/deposit/simulate`), null, { headers, context: this.auth.context }));
   }
 
   private authed<T>(send: (headers: HttpHeaders) => Observable<ApiEnvelope<T>>): Observable<T> {

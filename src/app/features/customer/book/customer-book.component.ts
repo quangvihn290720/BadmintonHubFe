@@ -5,7 +5,8 @@ import { forkJoin } from 'rxjs';
 import { AppIconComponent } from '../../../shared/components/app-icon/app-icon.component';
 import { CustomerApiService } from '../../../core/customer/customer-api.service';
 import { customerErrorMessage } from '../../../core/customer/customer-errors';
-import { CustomerBooking, CustomerCourt, OccupiedSlot } from '../../../core/customer/customer.models';
+import { CustomerBooking, CustomerCourt, DepositQuote, OccupiedSlot } from '../../../core/customer/customer.models';
+import { DepositPanelComponent } from '../deposit/deposit-panel.component';
 import { formatDate, formatMoney, formatTime, parseLocal, toDateKey, toLocalIso } from '../customer-format';
 
 interface Slot {
@@ -21,7 +22,7 @@ const DAYS_AHEAD = 14;
 @Component({
   selector: 'app-customer-book',
   standalone: true,
-  imports: [RouterLink, AppIconComponent],
+  imports: [RouterLink, AppIconComponent, DepositPanelComponent],
   templateUrl: './customer-book.component.html',
   styleUrl: './customer-book.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -46,6 +47,10 @@ export class CustomerBookComponent implements OnInit {
   readonly submitting = signal(false);
   readonly error = signal<string | null>(null);
   readonly created = signal<CustomerBooking | null>(null);
+  /** Báo giá cọc của khung giờ đang chọn, lấy từ backend */
+  readonly quote = signal<DepositQuote | null>(null);
+  /** Đơn đang mở bước cọc */
+  readonly depositFor = signal<string | null>(null);
 
   /** Lưới khung giờ cho từng sân: ô bị khóa nếu đã qua hoặc chồng lấn với lịch đã có. */
   readonly grid = computed(() => {
@@ -73,12 +78,15 @@ export class CustomerBookComponent implements OnInit {
       return null;
     }
     const end = new Date(sel.start.getTime() + this.duration() * 60000);
+    const quote = this.quote();
     return {
       court: sel.court,
       start: sel.start,
       end,
       when: `${formatDate(sel.start)} · ${formatTime(sel.start)}–${formatTime(end)}`,
-      price: formatMoney(sel.court.basePricePerHour * this.duration() / 60)
+      price: formatMoney(quote ? quote.estimatedAmount : sel.court.basePricePerHour * this.duration() / 60),
+      deposit: quote ? formatMoney(quote.minimumDeposit) : null,
+      depositPercent: quote?.depositPercent ?? 30
     };
   });
 
@@ -127,13 +135,24 @@ export class CustomerBookComponent implements OnInit {
         this.selection.set(null);
       }
     }
+    this.refreshQuote();
   }
 
   pick(court: CustomerCourt, slot: Slot): void {
     if (slot.available) {
       this.created.set(null);
       this.selection.set({ court, start: slot.start });
+      this.refreshQuote();
     }
+  }
+
+  dueTime(booking: CustomerBooking): string {
+    return booking.depositDueAt ? formatTime(parseLocal(booking.depositDueAt)) : '';
+  }
+
+  onDepositPaid(booking: CustomerBooking): void {
+    this.depositFor.set(null);
+    this.created.set(booking);
   }
 
   confirm(): void {
@@ -148,7 +167,11 @@ export class CustomerBookComponent implements OnInit {
         this.submitting.set(false);
         this.created.set(booking);
         this.selection.set(null);
+        this.quote.set(null);
         this.loadAvailability();
+        if (booking.status === 'CHO_COC') {
+          this.depositFor.set(booking.lichdatId);
+        }
       },
       error: (err: unknown) => {
         this.submitting.set(false);
@@ -158,6 +181,23 @@ export class CustomerBookComponent implements OnInit {
           this.loadAvailability();
         }
       }
+    });
+  }
+
+  private refreshQuote(): void {
+    const s = this.summary();
+    this.quote.set(null);
+    if (!s) {
+      return;
+    }
+    this.api.depositQuote(s.court.id, toLocalIso(s.start), toLocalIso(s.end)).subscribe({
+      next: quote => {
+        const current = this.summary();
+        if (current && current.court.id === s.court.id && current.start.getTime() === s.start.getTime() && current.end.getTime() === s.end.getTime()) {
+          this.quote.set(quote);
+        }
+      },
+      error: () => this.quote.set(null)
     });
   }
 
