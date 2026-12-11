@@ -959,24 +959,28 @@
   text-align: center;
 }
 
-/* Bill Tally Card */
+/* Bill Tally Card: biên lai sáng, số tiền mono */
 .bill-tally-card {
-  background: var(--text-primary);
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
   border-radius: 12px;
-  padding: 20px 24px;
-  color: white;
+  padding: 16px 20px;
+  color: var(--text-primary);
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
 .bill-title {
-  margin: 0 0 4px 0;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-muted);
-  border-bottom: 1px dashed var(--text-secondary);
-  padding-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 1px dashed var(--hairline-strong);
 }
 
 .bill-rows {
@@ -989,28 +993,38 @@
   display: flex;
   justify-content: space-between;
   font-size: 13px;
-  color: var(--hairline-strong);
+  color: var(--text-secondary);
+}
+
+.bill-row span:last-child {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
 }
 
 .bill-grand-total {
   font-size: 15px;
-  font-weight: 600;
-  color: white;
-  border-top: 1px solid var(--text-secondary);
+  font-weight: 500;
+  color: var(--text-primary);
+  border-top: 1px solid var(--hairline-strong);
   padding-top: 8px;
 }
 
 .bill-balance-due {
   font-size: 18px;
   font-weight: 600;
-  color: #f59e0b;
-  border-top: 1px dashed var(--text-secondary);
+  color: var(--text-primary);
+  border-top: 1px dashed var(--hairline-strong);
   padding-top: 8px;
 }
 
-.text-error { color: var(--negative); }
-.text-warning { color: #fbbf24; }
-.text-success { color: #4ade80; }
+.bill-balance-due span:last-child {
+  color: var(--accent-ink);
+}
+
+.bill-tally-card .text-error { color: var(--negative); }
+.bill-tally-card .text-warning { color: var(--warning); }
+.bill-tally-card .text-success,
+.bill-tally-card .text-success span:last-child { color: var(--accent-ink); }
 
 /* Payment Methods selection in modal */
 .payment-methods-sec {

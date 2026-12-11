@@ -164,10 +164,20 @@ export class DashboardComponent implements OnInit {
     return this.serviceItems().reduce((sum, item) => sum + item.price * (item.quantity || 0), 0);
   });
 
+  /** Tiền sân của đơn đang trả sân, lấy từ backend (cùng bảng giá khung giờ backend dùng khi chốt hóa đơn). */
+  readonly quotedCourtFee = signal<number | null>(null);
+
+  /** Tiền sân hiển thị: ưu tiên số backend; chưa có thì dùng số FE đã tính khi tải lịch. */
+  readonly courtFee = computed(() => {
+    const booking = this.activeBooking();
+    if (!booking) return 0;
+    return this.quotedCourtFee() ?? booking.totalAmount;
+  });
+
   readonly totalBill = computed(() => {
     const booking = this.activeBooking();
     if (!booking) return 0;
-    return booking.totalAmount + this.checkoutCalc().overtimeAmount + this.servicesTotal();
+    return this.courtFee() + this.checkoutCalc().overtimeAmount + this.servicesTotal();
   });
 
   readonly balanceDue = computed(() => {
@@ -320,6 +330,15 @@ export class DashboardComponent implements OnInit {
   // Check-Out Billing Calculations
   resetCheckoutModalData(): void {
     this.checkoutPaymentMethod.set(PaymentMethod.Cash);
+    this.quotedCourtFee.set(null);
+    const active = this.activeBooking();
+    if (active) {
+      this.bookingService.depositQuote(active.courtId, active.date, active.startTime, active.endTime).subscribe(quote => {
+        if (quote && this.activeBooking()?.id === active.id) {
+          this.quotedCourtFee.set(quote.estimatedAmount);
+        }
+      });
+    }
     this.promotionCode.set('');
     this.appliedDiscount.set(0);
 

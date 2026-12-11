@@ -283,18 +283,18 @@
             <div class="services-list" style="max-height: 200px; overflow-y: auto;">
               @if (selectedServices().length === 0) {
               <div
-                style="text-align: center; color: var(--text-muted); padding: 24px 0; font-size: 13px; background: rgba(23, 23, 23, 0.5); border-radius: 10px; border: 1px dashed var(--text-secondary);">
-                Chưa chọn dịch vụ nào cho khách chơi.
+                style="text-align: center; color: var(--text-secondary); padding: 24px 0; font-size: 13px; background: var(--surface-raised); border-radius: 8px; border: 1px dashed var(--hairline-strong);">
+                Chưa chọn dịch vụ nào
               </div>
               } @else {
               @for (item of selectedServices(); track item.id) {
               <div class="service-item-row"
-                style="padding: 8px 12px; background: rgba(23, 23, 23, 0.4); border-radius: 8px; margin-bottom: 6px; border: 1px solid var(--text-secondary);">
+                style="padding: 8px 12px; background: var(--surface-card); border-radius: 8px; margin-bottom: 6px; border: 1px solid var(--hairline);">
                 <div class="service-label">
                   <span class="item-name">{{ item.name }}</span>
                   <span class="item-price">{{ formatCurrency(item.price) }} x {{ item.quantity }}</span>
                 </div>
-                <div style="font-weight: 600; color: var(--color-warning);">
+                <div style="font-family: var(--font-mono); font-weight: 500; color: var(--text-primary);">
                   {{ formatCurrency(item.price * (item.quantity || 0)) }}
                 </div>
               </div>
@@ -306,9 +306,9 @@
 
         <!-- Bill Tally Card -->
         <div class="bill-tally-card">
-          <h4 class="bill-title"><app-icon name="receipt_long" [size]="22" /> HÓA ĐƠN CHI TIẾT</h4>
+          <h4 class="bill-title"><app-icon name="receipt_long" [size]="22" /> Hóa đơn chi tiết</h4>
           <div class="bill-rows">
-            <div class="bill-row"><span>Phí sân gốc:</span><span>{{ formatCurrency(booking.totalAmount) }}</span></div>
+            <div class="bill-row"><span>Phí sân gốc:</span><span>{{ formatCurrency(courtFee()) }}</span></div>
             @if (checkoutCalc().overtimeAmount > 0) {
             <div class="bill-row text-error"><span>Phụ phí quá giờ:</span><span>+{{
                 formatCurrency(checkoutCalc().overtimeAmount) }}</span></div>
@@ -321,12 +321,12 @@
             <div class="bill-row text-success"><span>Giảm giá khuyến mãi:</span><span>-{{
                 formatCurrency(appliedDiscount()) }}</span></div>
             }
-            <div class="bill-row bill-grand-total"><span>TỔNG CỘNG:</span><span>{{ formatCurrency(totalBill()) }}</span>
+            <div class="bill-row bill-grand-total"><span>Tổng cộng</span><span>{{ formatCurrency(totalBill()) }}</span>
             </div>
             <div class="bill-row text-success"><span>Đã trừ tiền cọc trước đó:</span><span>-{{
                 formatCurrency(booking.deposit) }}</span></div>
             <div class="bill-row bill-balance-due">
-              <span>CẦN THANH TOÁN THÊM:</span>
+              <span>Cần thanh toán thêm</span>
               <span>{{ formatCurrency(balanceDue()) }}</span>
             </div>
           </div>
@@ -393,9 +393,9 @@
           </div>
         </div>
 
-        <div class="bill-tally-card" style="background: var(--text-primary); margin-top: 8px;">
-          <h4 class="bill-title" style="color: var(--hairline-strong); border-bottom: 1px dashed var(--text-secondary);"><app-icon
-              name="receipt_long" [size]="22" /> CHI TIẾT THANH TOÁN</h4>
+        <div class="bill-tally-card" style="margin-top: 8px;">
+          <h4 class="bill-title"><app-icon
+              name="receipt_long" [size]="22" /> Chi tiết thanh toán</h4>
           <div class="bill-rows">
             <div class="bill-row"><span>Tiền sân gốc:</span><span>{{ formatCurrency(booking.totalAmount) }}</span></div>
 

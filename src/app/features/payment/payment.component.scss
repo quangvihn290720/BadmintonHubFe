@@ -113,11 +113,72 @@
 .info-row strong { color: var(--text-primary); }
 
 /* Billing tally styling */
-.bill-tally-card { border-radius: 12px; padding: 16px; color: var(--hairline-strong); }
-.bill-title { font-size: 12px; font-weight: 600; margin: 0 0 10px 0; padding-bottom: 6px; }
-.bill-rows { display: flex; flex-direction: column; gap: 8px; }
-.bill-row { display: flex; justify-content: space-between; font-size: 13px; }
-.bill-grand-total { font-size: 14px; font-weight: 600; color: white; }
+.bill-tally-card {
+  background: var(--surface-raised);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  padding: 16px 20px;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bill-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding-bottom: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  border-bottom: 1px dashed var(--hairline-strong);
+}
+
+.bill-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.bill-row span:last-child {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.bill-grand-total {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  border-top: 1px solid var(--hairline-strong);
+  padding-top: 8px;
+}
+
+.bill-balance-due {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-top: 1px dashed var(--hairline-strong);
+  padding-top: 8px;
+}
+
+.bill-balance-due span:last-child {
+  color: var(--accent-ink);
+}
+
+.bill-tally-card .text-error { color: var(--negative); }
+.bill-tally-card .text-warning { color: var(--warning); }
+.bill-tally-card .text-success,
+.bill-tally-card .text-success span:last-child { color: var(--accent-ink); }
+
 .text-error { color: var(--negative) !important; }
 .text-warning { color: var(--warning) !important; }
 .text-success { color: var(--positive) !important; }

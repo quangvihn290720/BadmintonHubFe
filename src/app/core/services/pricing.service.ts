@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, from, map, of, tap } from 'rxjs';
 import { CourtType, PricingRule } from '../models';
@@ -30,8 +30,26 @@ export class PricingService {
   readonly rules = this.rulesSignal.asReadonly();
 
   constructor() {
-    this.fetchRules();
+    // Tải lại bảng giá mỗi khi người đăng nhập đổi (đăng xuất thu ngân rồi đăng nhập admin không cần F5);
+    // đăng xuất hoặc tài khoản không phải admin thì xóa bảng giá đang giữ trong bộ nhớ.
+    effect(() => {
+      const user = this.authService.currentUser();
+      const key = user ? `${user.role}:${user.username ?? ''}` : '';
+      untracked(() => {
+        if (key === this.loadedFor) {
+          return;
+        }
+        this.loadedFor = key;
+        if (user?.role === 'admin') {
+          this.fetchRules();
+        } else {
+          this.rulesSignal.set([]);
+        }
+      });
+    });
   }
+
+  private loadedFor: string | null = null;
 
   fetchRules(): void {
     // API bảng giá chỉ dành cho ADMIN; nhân viên quầy gọi sẽ nhận 403 và hiện lỗi vô nghĩa.
