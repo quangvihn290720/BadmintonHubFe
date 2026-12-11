@@ -225,6 +225,56 @@
   </div>
   }
 
+  <!-- Online hold awaiting deposit -->
+  @if (showPendingModal() && activeBooking()) {
+  @let booking = activeBooking()!;
+  <div class="modal-overlay" (click)="showPendingModal.set(false)">
+    <div class="modal-card select-modal checkin-modal" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <h3><app-icon name="schedule" [size]="20" /> Giữ chỗ online, chờ cọc</h3>
+        <button class="close-btn" (click)="showPendingModal.set(false)" aria-label="Đóng"><app-icon name="close" [size]="20" /></button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-badge">Mã đặt sân: {{ booking.code }}</div>
+        <div class="info-sheet">
+          <div class="info-row"><span>Khách hàng:</span><strong>{{ booking.customerName }}</strong></div>
+          <div class="info-row"><span>Số điện thoại:</span><strong>{{ booking.customerPhone || 'Chưa có' }}</strong></div>
+          <div class="info-row"><span>Sân đặt:</span><strong>{{ booking.courtName }}</strong></div>
+          <div class="info-row"><span>Ngày chơi:</span><strong>{{ formatDateDisplay(booking.date) }}</strong></div>
+          <div class="info-row"><span>Giờ chơi:</span><strong>{{ booking.startTime }} - {{ booking.endTime }}</strong></div>
+          @if (pendingQuote(); as q) {
+          <div class="info-row"><span>Tiền sân dự tính:</span><strong>{{ formatCurrency(q.estimatedAmount) }}</strong></div>
+          <div class="info-row"><span>Tiền cọc cần chuyển:</span><strong>{{ formatCurrency(q.minimumDeposit) }}</strong></div>
+          }
+          <div class="info-row"><span>Đã cọc:</span><strong>{{ formatCurrency(booking.deposit) }}</strong></div>
+          @if (pendingDeadline(); as d) {
+          <div class="info-row"><span>Giữ chỗ lúc:</span><strong>{{ d.createdLabel }}</strong></div>
+          <div class="info-row"><span>Hạn chuyển khoản:</span><strong>{{ d.dueLabel }}{{ d.minutesLeft > 0 ? ' (còn ' + d.minutesLeft + ' phút)' : ' (đã quá hạn)' }}</strong></div>
+          }
+        </div>
+
+        <div class="pending-note">
+          Khách đặt trực tuyến và đang chuyển khoản tiền cọc. Hệ thống tự hủy lịch này nếu quá hạn mà chưa nhận cọc,
+          khung giờ sẽ được nhả cho người khác. Chưa thể check-in cho tới khi lịch được cọc.
+        </div>
+
+        <div class="checkin-manage-section">
+          <span class="checkin-manage-label">Thao tác khác</span>
+          <div class="checkin-manage-grid">
+            <button type="button" class="checkin-manage-btn checkin-manage-danger" (click)="confirmCancelBooking(booking.id)">
+              <span class="manage-btn-icon"><app-icon name="delete" [size]="18" /></span>
+              <span class="manage-btn-label">Hủy giữ chỗ</span>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="showPendingModal.set(false)">Đóng</button>
+      </div>
+    </div>
+  </div>
+  }
+
   <!-- Quick Checkout & Service Billing Modal -->
   @if (showCheckoutModal() && activeBooking()) {
   @let booking = activeBooking()!;

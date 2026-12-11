@@ -385,6 +385,26 @@ button {
   animation: modal-in var(--dur-menu) var(--ease) both;
 }
 
+/* Header và footer của modal luôn hiển thị; chỉ phần thân cuộn khi cửa sổ thấp (không cắt mất nút ở footer) */
+.modal-overlay .modal-card {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+}
+
+.modal-overlay .modal-card > .modal-header,
+.modal-overlay .modal-card > .modal-footer {
+  flex-shrink: 0;
+}
+
+.modal-overlay .modal-card > .modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
 @keyframes overlay-in {
   from {
     opacity: 0;

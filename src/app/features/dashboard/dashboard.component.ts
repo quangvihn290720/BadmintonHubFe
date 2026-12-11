@@ -89,6 +89,26 @@ export class DashboardComponent implements OnInit {
 
   // Modals state signals
   readonly showCheckInModal = signal<boolean>(false);
+  /** Chi tiết đơn khách giữ chỗ online, đang chờ chuyển khoản cọc */
+  readonly showPendingModal = signal<boolean>(false);
+  readonly pendingQuote = signal<{ estimatedAmount: number; minimumDeposit: number } | null>(null);
+  /** Thời hạn chuyển khoản cọc của đơn online (backend: badmintonhub.customer.deposit-timeout, mặc định 10 phút) */
+  private static readonly ONLINE_DEPOSIT_TIMEOUT_MIN = 10;
+
+  readonly pendingDeadline = computed(() => {
+    const booking = this.activeBooking();
+    if (!booking?.createdAt) return null;
+    const created = new Date(booking.createdAt.replace(' ', 'T'));
+    if (Number.isNaN(created.getTime())) return null;
+    const due = new Date(created.getTime() + DashboardComponent.ONLINE_DEPOSIT_TIMEOUT_MIN * 60000);
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const minutesLeft = Math.ceil((due.getTime() - Date.now()) / 60000);
+    return {
+      createdLabel: `${pad(created.getHours())}:${pad(created.getMinutes())}`,
+      dueLabel: `${pad(due.getHours())}:${pad(due.getMinutes())}`,
+      minutesLeft
+    };
+  });
   readonly showCheckoutModal = signal<boolean>(false);
   readonly showCancelConfirmModal = signal<boolean>(false);
   readonly activeBooking = signal<Booking | null>(null);
@@ -289,7 +309,13 @@ export class DashboardComponent implements OnInit {
     event.stopPropagation();
     this.activeBooking.set(booking);
     if (booking.status === BookingStatus.PendingDeposit) {
-      this.showToast(`Lịch ${booking.code} đặt online, đang chờ khách chuyển khoản cọc. Quá hạn sẽ tự hủy`, 'info');
+      this.pendingQuote.set(null);
+      this.showPendingModal.set(true);
+      this.bookingService.depositQuote(booking.courtId, booking.date, booking.startTime, booking.endTime, booking.backendCourtId).subscribe(quote => {
+        if (quote && this.activeBooking()?.id === booking.id) {
+          this.pendingQuote.set(quote);
+        }
+      });
     } else if (booking.status === BookingStatus.Deposited) {
       this.showCheckInModal.set(true);
     } else if (booking.status === BookingStatus.Playing) {
@@ -333,7 +359,7 @@ export class DashboardComponent implements OnInit {
     this.quotedCourtFee.set(null);
     const active = this.activeBooking();
     if (active) {
-      this.bookingService.depositQuote(active.courtId, active.date, active.startTime, active.endTime).subscribe(quote => {
+      this.bookingService.depositQuote(active.courtId, active.date, active.startTime, active.endTime, active.backendCourtId).subscribe(quote => {
         if (quote && this.activeBooking()?.id === active.id) {
           this.quotedCourtFee.set(quote.estimatedAmount);
         }
@@ -522,6 +548,7 @@ export class DashboardComponent implements OnInit {
     this.cancelRefundAmount.set(booking?.deposit ?? 0);
     this.showCheckInModal.set(false);
     this.showDetailModal.set(false);
+    this.showPendingModal.set(false);
     this.showCancelConfirmModal.set(true);
   }
 

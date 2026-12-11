@@ -150,8 +150,8 @@ export class BookingService {
   }
 
   /** Tiền cọc tối thiểu do backend tính cho khung giờ (backend từ chối tạo đơn nếu cọc thấp hơn số này). */
-  depositQuote(courtId: number, date: string, startTime: string, endTime: string): Observable<{ estimatedAmount: number; depositPercent: number; minimumDeposit: number } | null> {
-    const loaisanId = this.courtApi.getBackendCourtId(courtId);
+  depositQuote(courtId: number, date: string, startTime: string, endTime: string, backendCourtId?: string): Observable<{ estimatedAmount: number; depositPercent: number; minimumDeposit: number } | null> {
+    const loaisanId = backendCourtId || this.courtApi.getBackendCourtId(courtId);
     if (!loaisanId) {
       return of(null);
     }
@@ -517,6 +517,7 @@ export class BookingService {
       id,
       code: bookingCode,
       courtId: uiCourtId,
+      backendCourtId: backendCourtId || undefined,
       courtName: normalized.kyHieuSoSan || this.courtApi.getCourtName(uiCourtId),
       customerId: uiCustomerId,
       customerName: normalized.tenKhachHang || bookingCode,
@@ -533,7 +534,7 @@ export class BookingService {
       paymentMethod: PaymentMethod.Cash,
       note: '',
       staffName: this.getStaffNameForBooking(backendBookingId),
-      createdAt: startTime,
+      createdAt: normalized.taoLuc || startTime,
       isBlacklistOverride: false,
       additionalServices: serviceItems.length > 0
         ? serviceItems.map(service => ({

@@ -47,7 +47,8 @@ export function normalizeScheduleBooking(raw: Record<string, unknown>): LichDatS
     tongTienDichVu: Number(raw['serviceAmount'] ?? raw['tongTienDichVu'] ?? 0),
     giamGia: Number(raw['discountAmount'] ?? raw['giamGia'] ?? 0),
     tongThanhToan: Number(raw['finalAmount'] ?? raw['tongThanhToan'] ?? 0),
-    chiTietDichVus: dichVus
+    chiTietDichVus: dichVus,
+    taoLuc: (raw['createdAt'] ?? raw['taoLuc']) != null ? String(raw['createdAt'] ?? raw['taoLuc']) : null
   };
 }
 

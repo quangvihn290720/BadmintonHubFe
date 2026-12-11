@@ -1357,3 +1357,12 @@
   font-weight: 600;
   color: var(--text-primary);
 }
+
+.pending-note {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--warning-soft);
+  color: var(--warning);
+  font-size: 13px;
+  line-height: 20px;
+}

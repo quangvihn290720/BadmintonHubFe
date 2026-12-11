@@ -71,6 +71,8 @@ export interface LichDatScheduleApi {
   giamGia?: number;
   tongThanhToan?: number;
   chiTietDichVus?: ChiTietDichVuApi[];
+  /** Thời điểm tạo đơn (giữ chỗ online tính hạn cọc từ đây) */
+  taoLuc?: string | null;
   bookingId?: Uuid;
   bookingCode?: string;
   courtId?: Uuid;

@@ -18,6 +18,8 @@ export interface Booking {
   id: number;
   code: string;
   courtId: number;
+  /** UUID sân ở backend (ổn định, không phụ thuộc thứ tự danh sách sân như courtId) */
+  backendCourtId?: string;
   courtName: string;
   customerId: number;
   customerName: string;
