@@ -1,5 +1,5 @@
 import { AppIconComponent } from '../../shared/components/app-icon/app-icon.component';
-import { Component, OnInit, ChangeDetectionStrategy, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy, inject, signal, computed, effect } from '@angular/core';
 import { Router } from '@angular/router';
 import { StatCardComponent } from '../../shared/components/stat-card/stat-card.component';
 import { BookingService } from '../../core/services/booking.service';
@@ -133,10 +133,8 @@ export class DashboardComponent implements OnInit {
   readonly appliedDiscount = signal<number>(0);
   readonly cancelRefundAmount = signal<number>(0);
 
-  // Computed Overtime & Fee rounded by 15-minute components:
-  // <= 15: 0 mins.
-  // 16 to 40 (or 20 to 40): 30 mins.
-  // > 40: 60 mins (1 hour)
+  // Phụ thu lố giờ, cùng quy tắc với OvertimeRoundingPricingStrategy ở backend, tính cho từng giờ lố:
+  // phần lẻ <= 15 phút bỏ qua, 16-40 phút tính 30, trên 40 phút tính tròn 60.
   readonly checkoutCalc = computed(() => {
     const booking = this.activeBooking();
     const simTimeStr = this.simulatedTime();
@@ -172,8 +170,10 @@ export class DashboardComponent implements OnInit {
       }
       overtimeMinutes = hours * 60 + extra;
       
-      const ratePerHour = booking.courtName.toLowerCase().includes('vip') ? 180000 : 100000;
-      overtimeAmount = Math.round((overtimeMinutes / 60) * ratePerHour);
+      // Chưa có giá từ backend thì tạm tính theo giá sân của chính đơn này.
+      const bookedMinutes = schedEnd - toMin(booking.startTime);
+      const halfHourFee = this.quotedHalfHourFee() ?? (bookedMinutes > 0 ? this.courtFee() * 30 / bookedMinutes : 0);
+      overtimeAmount = Math.round((overtimeMinutes / 30) * halfHourFee);
     }
     
     return { overtimeMinutes, overtimeAmount };
@@ -186,6 +186,9 @@ export class DashboardComponent implements OnInit {
 
   /** Tiền sân của đơn đang trả sân, lấy từ backend (cùng bảng giá khung giờ backend dùng khi chốt hóa đơn). */
   readonly quotedCourtFee = signal<number | null>(null);
+
+  /** Giá 30 phút tại giờ trả sân, lấy từ backend; phụ thu lố giờ nhân theo số này để khớp hóa đơn. */
+  readonly quotedHalfHourFee = signal<number | null>(null);
 
   /** Tiền sân hiển thị: ưu tiên số backend; chưa có thì dùng số FE đã tính khi tải lịch. */
   readonly courtFee = computed(() => {
@@ -205,6 +208,27 @@ export class DashboardComponent implements OnInit {
     if (!booking) return 0;
     return Math.max(0, this.totalBill() - booking.deposit - this.appliedDiscount());
   });
+
+  constructor() {
+    effect(onCleanup => {
+      const booking = this.activeBooking();
+      const time = this.simulatedTime();
+      const open = this.showCheckoutModal();
+      this.quotedHalfHourFee.set(null);
+      if (!open || !booking || time <= booking.endTime) {
+        return;
+      }
+      const [hour, minute] = time.split(':').map(Number);
+      const end = hour * 60 + minute + 30;
+      if (end >= 24 * 60) {
+        return;
+      }
+      const endTime = `${String(Math.floor(end / 60)).padStart(2, '0')}:${String(end % 60).padStart(2, '0')}`;
+      const request = this.bookingService.depositQuote(booking.courtId, booking.date, time, endTime, booking.backendCourtId)
+        .subscribe(quote => this.quotedHalfHourFee.set(quote?.estimatedAmount ?? null));
+      onCleanup(() => request.unsubscribe());
+    });
+  }
 
   ngOnInit(): void {
     this.syncClockToSim();

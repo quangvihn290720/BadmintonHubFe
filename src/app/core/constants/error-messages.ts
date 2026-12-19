@@ -13,6 +13,10 @@ export const ERROR_MESSAGES: Record<string, string> = {
   PROMOTION_NOT_AVAILABLE: 'Khuyến mãi không khả dụng.',
   PROMOTION_NOT_SAN_SONG: 'Khuyến mãi không khả dụng.',
 
+  'Refund must not exceed the deposit': 'Số tiền hoàn không được lớn hơn tiền cọc.',
+  'Check-out time must be after start time': 'Giờ trả sân phải sau giờ bắt đầu.',
+  'A khuyenmai has already been applied': 'Lịch này đã áp dụng một mã khuyến mãi.',
+
   'Invalid credentials': 'Tên đăng nhập hoặc mật khẩu không chính xác.',
   'Time range must not be null': 'Khung giờ không được để trống.',
   'Start time must be before end time': 'Giờ bắt đầu phải trước giờ kết thúc.',

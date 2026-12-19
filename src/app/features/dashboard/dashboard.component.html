@@ -304,7 +304,7 @@
               <span class="warning-icon"><app-icon name="warning" [size]="22" /></span>
               <div class="overtime-details">
                 <strong>Quá giờ chơi: +{{ checkoutCalc().overtimeMinutes }} phút</strong>
-                <p>Đơn giá phạt quá giờ: {{ formatCurrency(booking.courtName.includes('VIP') ? 180000 : 100000) }}/giờ
+                <p>Đơn giá phạt quá giờ: {{ formatCurrency(checkoutCalc().overtimeAmount * 60 / checkoutCalc().overtimeMinutes) }}/giờ
                 </p>
                 <span class="overtime-fee">+ {{ formatCurrency(checkoutCalc().overtimeAmount) }}</span>
               </div>

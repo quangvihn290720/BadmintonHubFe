@@ -76,6 +76,7 @@
 .modal h2 { font-size: 18px; font-weight: 600; color: var(--text-primary); }
 .modal p { font-size: 13px; color: var(--text-secondary); }
 .modal p::first-letter { text-transform: uppercase; }
+.modal .forfeit { color: var(--negative); font-weight: 500; }
 .modal label { margin-top: 4px; font-size: 13px; font-weight: 500; }
 .modal textarea {
   padding: 8px 12px; border: 1px solid var(--hairline-strong); border-radius: var(--radius-md);

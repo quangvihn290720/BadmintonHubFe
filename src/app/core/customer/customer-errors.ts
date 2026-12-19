@@ -55,6 +55,7 @@ const VALIDATION_MESSAGES: Array<[RegExp, string]> = [
   [/Deposit has not been paid/i, 'Lịch này chưa được cọc nên chưa thể check-in.'],
   [/deposit deadline has passed/i, 'Đã quá hạn chuyển khoản cọc. Lịch sẽ được hủy, vui lòng đặt lại.'],
   [/not awaiting a deposit/i, 'Lịch này đã được cọc hoặc đã bị hủy.'],
+  [/unpaid bookings/i, 'Bạn đang giữ 3 lịch chưa cọc. Hãy chuyển khoản cọc hoặc hủy bớt rồi đặt tiếp.'],
   [/No pending deposit payment/i, 'Không còn yêu cầu thanh toán cọc cho lịch này.'],
   [/Deposit must be at least/i, 'Số tiền cọc thấp hơn mức tối thiểu.'],
   [/Only deposited lichdat can be checked in/i, 'Lịch này không ở trạng thái có thể check-in.'],
