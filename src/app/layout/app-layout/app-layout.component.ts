@@ -1,5 +1,6 @@
-import { Component, signal, ChangeDetectionStrategy } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, NavigationSkipped, Router, RouterOutlet } from '@angular/router';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { TopbarComponent } from '../topbar/topbar.component';
 
@@ -8,9 +9,12 @@ import { TopbarComponent } from '../topbar/topbar.component';
   imports: [RouterOutlet, SidebarComponent, TopbarComponent],
   template: `
     <div class="app-layout" [class.sidebar-collapsed]="sidebarCollapsed()">
-      <app-sidebar [collapsed]="sidebarCollapsed()" (toggleCollapse)="sidebarCollapsed.set(!sidebarCollapsed())"></app-sidebar>
+      <app-sidebar [collapsed]="sidebarCollapsed() && !isMobile()" [mobileOpen]="mobileMenuOpen()" (toggleCollapse)="toggleSidebar()"></app-sidebar>
+      @if (isMobile() && mobileMenuOpen()) {
+        <div class="sidebar-backdrop" aria-hidden="true" (click)="mobileMenuOpen.set(false)"></div>
+      }
       <div class="main-area">
-        <app-topbar (toggleSidebar)="sidebarCollapsed.set(!sidebarCollapsed())"></app-topbar>
+        <app-topbar (toggleSidebar)="toggleSidebar()"></app-topbar>
         <main class="main-content">
           <router-outlet></router-outlet>
         </main>
@@ -38,8 +42,15 @@ import { TopbarComponent } from '../topbar/topbar.component';
       padding: 24px 32px 48px;
       overflow-y: auto;
     }
+    .sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(20, 20, 21, 0.48);
+    }
     @media (max-width: 768px) {
-      .main-area {
+      .main-area,
+      .sidebar-collapsed .main-area {
         margin-left: 0;
       }
       .main-content {
@@ -47,8 +58,37 @@ import { TopbarComponent } from '../topbar/topbar.component';
       }
     }
   `],
+  host: { '(document:keydown.escape)': 'mobileMenuOpen.set(false)' },
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class AppLayoutComponent {
+  /** Desktop: thu gọn sidebar thành cột icon. */
   sidebarCollapsed = signal<boolean>(false);
+  /** Điện thoại: sidebar là menu trượt đè lên nội dung, nên luôn đóng khi mới vào trang. */
+  mobileMenuOpen = signal<boolean>(false);
+
+  // Phải khớp với breakpoint 768px trong CSS của layout, sidebar và topbar.
+  private readonly mobileQuery = window.matchMedia('(max-width: 768px)');
+  isMobile = signal<boolean>(this.mobileQuery.matches);
+
+  constructor() {
+    const onChange = (event: MediaQueryListEvent) => {
+      this.isMobile.set(event.matches);
+      this.mobileMenuOpen.set(false);
+    };
+    this.mobileQuery.addEventListener('change', onChange);
+    inject(DestroyRef).onDestroy(() => this.mobileQuery.removeEventListener('change', onChange));
+
+    // NavigationSkipped: bấm lại đúng trang đang mở cũng đóng menu.
+    inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
+      if (event instanceof NavigationEnd || event instanceof NavigationSkipped) {
+        this.mobileMenuOpen.set(false);
+      }
+    });
+  }
+
+  toggleSidebar(): void {
+    const state = this.isMobile() ? this.mobileMenuOpen : this.sidebarCollapsed;
+    state.update(value => !value);
+  }
 }

@@ -18,7 +18,7 @@ interface NavSection {
   selector: 'app-sidebar',
   imports: [AppIconComponent, RouterLink, RouterLinkActive],
   template: `
-    <aside class="sidebar" [class.collapsed]="collapsed()">
+    <aside class="sidebar" [class.collapsed]="collapsed()" [class.mobile-open]="mobileOpen()">
       <div class="sidebar-header">
         <span class="logo-mark"><app-icon name="sports_tennis" [size]="18" /></span>
         @if (!collapsed()) {
@@ -98,14 +98,19 @@ interface NavSection {
     .sidebar.collapsed .sidebar-nav { padding: 8px; }
     .sidebar.collapsed .nav-item { justify-content: center; padding: 0; }
     @media (max-width: 768px) {
-      .sidebar { transform: translateX(-100%); transition: transform var(--dur-enter) var(--ease); }
-      .sidebar:not(.collapsed) { transform: none; box-shadow: var(--shadow-float); }
+      .sidebar {
+        max-width: 85vw; transform: translateX(-100%); visibility: hidden;
+        transition: transform var(--dur-enter) var(--ease), visibility var(--dur-enter);
+      }
+      .sidebar.mobile-open { transform: none; visibility: visible; box-shadow: var(--shadow-float); }
+      .nav-item { height: 44px; }
     }
   `],
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SidebarComponent {
   collapsed = input<boolean>(false);
+  mobileOpen = input<boolean>(false);
   toggleCollapse = output<void>();
 
   private readonly authService = inject(AuthService);
