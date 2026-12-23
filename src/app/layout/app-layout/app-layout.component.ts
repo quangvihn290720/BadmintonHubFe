@@ -1,6 +1,6 @@
 import { Component, DestroyRef, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { NavigationEnd, NavigationSkipped, Router, RouterOutlet } from '@angular/router';
+import { NavigationSkipped, NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { SidebarComponent } from '../sidebar/sidebar.component';
 import { TopbarComponent } from '../topbar/topbar.component';
 
@@ -79,9 +79,10 @@ export class AppLayoutComponent {
     this.mobileQuery.addEventListener('change', onChange);
     inject(DestroyRef).onDestroy(() => this.mobileQuery.removeEventListener('change', onChange));
 
+    // Đóng ngay khi bắt đầu chuyển trang, không chờ tải xong (mạng 4G chậm).
     // NavigationSkipped: bấm lại đúng trang đang mở cũng đóng menu.
     inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
-      if (event instanceof NavigationEnd || event instanceof NavigationSkipped) {
+      if (event instanceof NavigationStart || event instanceof NavigationSkipped) {
         this.mobileMenuOpen.set(false);
       }
     });
